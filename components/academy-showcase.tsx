@@ -219,6 +219,27 @@ function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
   })
 }
 
+function ClassDesignCopy({ classYear, pageTitle, gold }: { classYear: string; pageTitle?: string; gold: string }) {
+  const buildingDesignBoard = !pageTitle && classYear === "Class of 2028"
+
+  return (
+    <div className="flex flex-col gap-3 px-4 text-center">
+      <p className="text-sm font-bold leading-relaxed" style={{ color: gold }}>
+        {pageTitle
+          ? "Designed in Collaboration with Members of Reunion Classes"
+          : classYear === "Class of 2027"
+            ? `Designed in Collaboration with Members of the ${classYear}`
+            : `To be Designed in Collaboration with Members of the ${classYear}`}
+      </p>
+      {buildingDesignBoard && (
+        <p className="text-sm leading-relaxed text-foreground">
+          Building the Design Board now. Contact us if you are interested in contributing.
+        </p>
+      )}
+    </div>
+  )
+}
+
 export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, pageTitle, breadcrumbItems }: AcademyShowcaseProps) {
   const config = academyConfig[academy]
   const productPhotos = getProductPhotos(academy, classYear)
@@ -270,14 +291,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
 
           {/* Class Year Section */}
           <div className="space-y-4 pt-6 border-t border-border">
-            <p className="text-sm font-bold text-center leading-relaxed" style={{ color: config.gold }}>
-              {pageTitle
-                ? `Designed in Collaboration with Members of Reunion Classes`
-                : (classYear === "Class of 2027" || classYear === "Class of 2028")
-                ? `Designed in Collaboration with Members of the ${classYear}`
-                : `To be Designed in Collaboration with Members of the ${classYear}`
-              }
-            </p>
+            <ClassDesignCopy classYear={classYear} pageTitle={pageTitle} gold={config.gold} />
 
             {/* Class Year or Page Title */}
             <div className="flex items-center justify-center">
@@ -333,14 +347,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 {config.shortName}
               </span>
             </div>
-            <p className="text-sm font-bold text-center leading-relaxed px-4" style={{ color: config.gold }}>
-              {pageTitle
-                ? `Designed in Collaboration with Members of Reunion Classes`
-                : (classYear === "Class of 2027" || classYear === "Class of 2028")
-                ? `Designed in Collaboration with Members of the ${classYear}`
-                : `To be Designed in Collaboration with Members of the ${classYear}`
-              }
-            </p>
+            <ClassDesignCopy classYear={classYear} pageTitle={pageTitle} gold={config.gold} />
             
             {/* Class Year or Page Title */}
             <div className="flex items-center justify-center">
