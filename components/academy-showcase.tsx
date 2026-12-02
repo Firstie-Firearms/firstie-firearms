@@ -220,7 +220,7 @@ function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
 }
 
 function ClassDesignCopy({ classYear, pageTitle, gold }: { classYear: string; pageTitle?: string; gold: string }) {
-  const buildingDesignBoard = !pageTitle && classYear !== "Class of 2027"
+  const buildingDesignBoard = !pageTitle && classYear === "Class of 2028"
 
   return (
     <div className="flex flex-col gap-3 px-4 text-center">
@@ -233,9 +233,7 @@ function ClassDesignCopy({ classYear, pageTitle, gold }: { classYear: string; pa
       </p>
       {buildingDesignBoard && (
         <p className="text-sm leading-relaxed text-foreground">
-          Building the Design Board Now. {" "}
-          <a href="mailto:info@firstiefirearms.com" className="underline underline-offset-2">Contact us</a>
-          {" if you are interested in contributing."}
+          Building the Design Board Now. Contact us if you are interested in contributing.
         </p>
       )}
     </div>
