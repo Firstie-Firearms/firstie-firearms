@@ -233,7 +233,7 @@ function ClassDesignCopy({ classYear, pageTitle, gold }: { classYear: string; pa
       </p>
       {buildingDesignBoard && (
         <p className="text-sm leading-relaxed text-foreground">
-          Building the Design Board Now. Contact us if you are interested in contributing.
+          Building the Design Board now. Contact us if you are interested in contributing.
         </p>
       )}
     </div>
