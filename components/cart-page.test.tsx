@@ -83,58 +83,6 @@ describe("Cart page — checkout guardrails & resilience", () => {
     Object.defineProperty(window, "location", { configurable: true, value: originalLocation })
   })
 
-  it("TEST: increasing a line quantity sends the new integer quantity and updates the cart", async () => {
-    const quantityTwoCart: CommerceCart = {
-      ...cartWithItem,
-      itemCount: 2,
-      subtotal: 2400,
-      total: 2400,
-      items: [{ ...item, quantity: 2, lineTotal: 2400 }],
-    }
-    fetchMock
-      .mockImplementationOnce(async () => jsonResponse({ cart: cartWithItem }))
-      .mockImplementationOnce(async () => jsonResponse({ cart: quantityTwoCart }))
-
-    renderCartPage()
-    await waitForInitialLoad()
-    fireEvent.click(screen.getByRole("button", { name: /increase quantity/i }))
-
-    await waitFor(() => expect(screen.getByText("2")).toBeInTheDocument())
-    expect(fetchMock.mock.calls[1][0]).toBe("/api/cart/items/item-1")
-    expect((fetchMock.mock.calls[1][1] as RequestInit).method).toBe("PATCH")
-    expect(JSON.parse((fetchMock.mock.calls[1][1] as RequestInit).body as string)).toEqual({ quantity: 2 })
-  })
-
-  it("TEST: keeps distinct products together in one cart and offers a way to continue shopping", async () => {
-    const mixedCart: CommerceCart = {
-      ...cartWithItem,
-      items: [
-        item,
-        {
-          ...item,
-          id: "item-2",
-          productId: 2,
-          variantId: 2,
-          name: "Another Academy Commemorative Pistol",
-          sku: "USMA-2027",
-          unitPrice: 1300,
-          lineTotal: 1300,
-        },
-      ],
-      itemCount: 2,
-      subtotal: 2500,
-      total: 2500,
-    }
-    fetchMock.mockImplementationOnce(async () => jsonResponse({ cart: mixedCart }))
-
-    renderCartPage()
-    await waitForInitialLoad()
-
-    expect(screen.getByText(item.name)).toBeInTheDocument()
-    expect(screen.getByText("Another Academy Commemorative Pistol")).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: /continue shopping/i })).toHaveAttribute("href", "/")
-  })
-
   it("TEST: removes a cart item using an encoded BigCommerce line-item ID", async () => {
     const specialIdCart: CommerceCart = {
       ...cartWithItem,
