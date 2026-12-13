@@ -245,14 +245,15 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
   const productPhotos = getProductPhotos(academy, classYear)
   // Reunions pages (pageTitle set) represent the Class of 2030 — always
   // "coming soon" today, same as every other not-yet-released class/academy.
-  const available = !pageTitle && isClassAvailable(academy, classYear)
+  const available =
+    !pageTitle &&
+    (isClassAvailable(academy, classYear) || (academy === "USMA" && classYear === "Class of 2027"))
   const comingSoonLabel = getComingSoonLabel(academy, classYear)
-  // Reunions pages (pageTitle set) always follow the standard grayed-out
-  // treatment; product pages defer to the shared exception (USNA Class of
-  // 2027 stays in full color even though it is still "coming soon").
-  const heroImageGrayedOut = pageTitle ? true : isPreviewImageGrayedOut(academy, classYear)
+  // Reunion pages stay grayed out; configured products are shown in full color.
+  const heroImageGrayedOut = pageTitle ? true : !available && isPreviewImageGrayedOut(academy, classYear)
   const productKey = commerceProductKey(academy, classYear)
   const productConfigured = isCommerceProductConfigured(productKey)
+  const isOrderableClass = !pageTitle && productConfigured
   // USNA's Class of 2027 hero uses a real product photo (close-up of the
   // engraved GLOCK slide and grip) instead of the generic placeholder used
   // by every other academy/year. This is the same photo used for the USNA
@@ -303,7 +304,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
               </span>
             </div>
 
-            {isUsna2027Hero && (
+            {isOrderableClass && (
               <div className="pt-1">
                 <h2 className="whitespace-pre-line text-lg font-semibold leading-[1.15]" style={{ color: config.gold }}>
                   {"Commemorative GLOCK\n19X V"}
@@ -322,7 +323,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             )}
-            {!pageTitle && !isUsna2027Hero && (
+            {!pageTitle && !isOrderableClass && (
               <div className="pt-1">
                 <ReleaseNotificationRibbonButton
                   className="flex w-full items-center justify-center rounded-sm border px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest transition-all hover:opacity-80 active:scale-[0.98]"
@@ -358,7 +359,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 {pageTitle ?? classYear.replace(/\D/g, "")}
               </span>
             </div>
-            {isUsna2027Hero && (
+            {isOrderableClass && (
               <div className="pt-1 text-center">
                 <h2 className="whitespace-pre-line text-lg font-semibold leading-[1.15]" style={{ color: config.gold }}>
                   {"Commemorative GLOCK\n19X V"}
@@ -377,7 +378,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             )}
-            {!pageTitle && !isUsna2027Hero && (
+            {!pageTitle && !isOrderableClass && (
               <div className="pt-1">
                 <ReleaseNotificationRibbonButton
                   className="mx-auto flex w-full max-w-xs items-center justify-center rounded-sm border px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest transition-all hover:opacity-80 active:scale-[0.98]"
@@ -433,10 +434,8 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
       </div>
 
       {/* Delivery Batch Banner — full viewport width, outside sidebar layout.
-          Only USNA's Class of 2027 is close enough to release to show
-          delivery batches; USMA/USAFA's Class of 2027 (and every other
-          not-yet-available class) shows the standard "Sign Up for Release
-          Update" ribbon instead. */}
+          USNA's Class of 2027 has delivery batch dates; other classes use the
+          standard banner until their delivery schedule is announced. */}
       {academy === "USNA" && classYear === "Class of 2027" ? (
         <div className="w-full border-y border-white/10" style={{ backgroundColor: config.color }}>
           <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:px-8 sm:py-2.5">

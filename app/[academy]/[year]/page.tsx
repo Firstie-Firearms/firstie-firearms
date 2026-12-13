@@ -24,10 +24,10 @@ function getPageSeo(academyKey: string, year: string): { title: string; descript
   }
   if (academyKey === "USMA" && year === "2027") {
     return {
-      title: "United States Military Academy Class of 2027 Graduation Gift | Firstie Firearms",
+      title: "USMA Class of 2027 Graduation Gift | Firstie Firearms",
       description:
-        "Get updates on the United States Military Academy Class of 2027 commemorative pistol, a made-to-order commissioning gift inspired by the traditions of the Long Gray Line.",
-      h1: "United States Military Academy Class of 2027 Commemorative Pistol",
+        "Discover the made-to-order USMA Class of 2027 commemorative GLOCK 19X V, featuring class-inspired engraving, custom Cerakote, and a two-level presentation case.",
+      h1: "USMA Class of 2027 Commemorative GLOCK 19X V",
     }
   }
   if (academyKey === "USAFA" && year === "2027") {
@@ -123,20 +123,21 @@ export default async function AcademyPage({ params }: AcademyPageProps) {
     { name: classCrumbLabel, url: canonicalUrl },
   ])
 
-  // Product schema only for USNA Class of 2027 (the only currently orderable product)
-  const productSchema =
-    academyKey === "USNA" && year === "2027"
-      ? {
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: "USNA Class of 2027 Commemorative GLOCK 19X V",
-          description:
-            "Made-to-order USNA Class of 2027 commemorative GLOCK 19X V featuring class-inspired engraving, Tungsten and Burnt Bronze Cerakote, Overwatch Precision DAT trigger shoe, SLR Rifleworks magwell, and a custom two-level presentation case.",
-          brand: { "@type": "Brand", name: "Firstie Firearms" },
-          category: "Commemorative Firearms",
-          url: canonicalUrl,
-        }
-      : null
+  const isOrderable2027 = (academyKey === "USNA" || academyKey === "USMA") && year === "2027"
+  const productSchema = isOrderable2027
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: `${academyKey} Class of 2027 Commemorative GLOCK 19X V`,
+        description:
+          academyKey === "USNA"
+            ? "Made-to-order USNA Class of 2027 commemorative GLOCK 19X V featuring class-inspired engraving, Tungsten and Burnt Bronze Cerakote, Overwatch Precision DAT trigger shoe, SLR Rifleworks magwell, and a custom two-level presentation case."
+            : "Made-to-order USMA Class of 2027 commemorative GLOCK 19X V featuring class-inspired engraving, custom Cerakote, upgraded components, and a two-level presentation case.",
+        brand: { "@type": "Brand", name: "Firstie Firearms" },
+        category: "Commemorative Firearms",
+        url: canonicalUrl,
+      }
+    : null
 
   return (
     <>
