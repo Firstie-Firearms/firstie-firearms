@@ -679,7 +679,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The left side of the slide is dedicated to the Class of 2027 and incorporates the elements of the class crest. Atlas stands at the muzzle, carrying the world on his shoulders while looking toward the future. Flowing behind him is the class motto, \u201CDe Profundis Ad Caelos Vincimus\u201D (\u201CFrom the Depths to the Skies, We Conquer\u201D), framed within a ribbon. A historic age-of-sail warship pays tribute to the Navy's rich heritage, while Zeus and Poseidon symbolize strength, leadership, and mastery of sea and sky. The design concludes with the proud inscription USNA framing the rear."}
+                    {"The left side of the slide is dedicated to the Class of 2027 and incorporates the elements of the class crest. "}
+                    <strong className="font-semibold text-foreground">{"Atlas"}</strong>
+                    {" stands at the muzzle, carrying the world on his shoulders while looking toward the future. Flowing behind him is the class motto, "}
+                    <strong className="font-semibold text-foreground">{"\u201CDe Profundis Ad Caelos Vincimus\u201D"}</strong>
+                    {" (\u201CFrom the Depths to the Skies, We Conquer\u201D), framed within a ribbon. A historic "}
+                    <strong className="font-semibold text-foreground">{"age-of-sail warship"}</strong>
+                    {" pays tribute to the Navy's rich heritage, while "}
+                    <strong className="font-semibold text-foreground">{"Zeus and Poseidon"}</strong>
+                    {" symbolize strength, leadership, and mastery of sea and sky. The design concludes with the proud inscription "}
+                    <strong className="font-semibold text-foreground">{"USNA"}</strong>
+                    {" framing the rear."}
                   </p>
                 </div>
 
@@ -692,7 +702,15 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Fleet"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The right side of the slide honors the warfare communities that many members of the Class of 2027 will enter upon graduation. A United States Marine leads from the front, representing the Corps' warrior ethos. Behind him are symbols of the Navy's modern fighting force: an Arleigh Burke-class destroyer for the Surface Navy, a Virginia-class fast attack submarine for the Submarine Force, and an F-35 Lightning II representing Naval Aviation."}
+                    {"The right side of the slide honors the warfare communities that many members of the Class of 2027 will enter upon graduation. A "}
+                    <strong className="font-semibold text-foreground">{"United States Marine"}</strong>
+                    {" leads from the front, representing the Corps' warrior ethos. Behind him are symbols of the Navy's modern fighting force: an "}
+                    <strong className="font-semibold text-foreground">{"Arleigh Burke-class destroyer"}</strong>
+                    {" for the Surface Navy, a "}
+                    <strong className="font-semibold text-foreground">{"Virginia-class fast attack submarine"}</strong>
+                    {" for the Submarine Force, and an "}
+                    <strong className="font-semibold text-foreground">{"F-35 Lightning II"}</strong>
+                    {" representing Naval Aviation."}
                   </p>
                 </div>
 
@@ -705,7 +723,15 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The top of the slide celebrates the United States Naval Academy and the institution that shaped the Class of 2027 into future naval leaders. A trident symbolizes sea power, maritime leadership, and the Academy\u2019s enduring mission to prepare officers for service at sea. Incorporated directly from the Class of 2027 crest are the dove of peace and Polaris, the North Star. The dove represents the commitment to pursue peace through strength, while Polaris has long guided mariners across the world\u2019s oceans, symbolizing steadfast leadership, purpose, and an unwavering moral compass. Together, these elements unite the identity of the Class of 2027 with the Academy that forged it, reflecting the values, character, and sense of duty that will guide its graduates throughout their careers. Completing the design, a banner proudly bearing CLASS OF 2027 commemorates the class\u2019s transition from midshipmen to commissioned officers and marks the beginning of a lifetime of service to the nation."}
+                    {"The top of the slide celebrates the United States Naval Academy and the institution that shaped the Class of 2027 into future naval leaders. A "}
+                    <strong className="font-semibold text-foreground">{"trident"}</strong>
+                    {" symbolizes sea power, maritime leadership, and the Academy\u2019s enduring mission to prepare officers for service at sea. Incorporated directly from the Class of 2027 crest are the "}
+                    <strong className="font-semibold text-foreground">{"dove of peace"}</strong>
+                    {" and "}
+                    <strong className="font-semibold text-foreground">{"Polaris, the North Star"}</strong>
+                    {". The dove represents the commitment to pursue peace through strength, while Polaris has long guided mariners across the world\u2019s oceans, symbolizing steadfast leadership, purpose, and an unwavering moral compass. Together, these elements unite the identity of the Class of 2027 with the Academy that forged it, reflecting the values, character, and sense of duty that will guide its graduates throughout their careers. Completing the design, a banner proudly bearing "}
+                    <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
+                    {" commemorates the class\u2019s transition from midshipmen to commissioned officers and marks the beginning of a lifetime of service to the nation."}
                   </p>
                 </div>
 
@@ -718,7 +744,11 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Link in the Chain"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"Running between both sides of the slide is an engraved chain inspired by the Fifth Law of the Navy:"}
+                    {"Running between both sides of the slide is an "}
+                    <strong className="font-semibold text-foreground">{"engraved chain"}</strong>
+                    {" inspired by the "}
+                    <strong className="font-semibold text-foreground">{"Fifth Law of the Navy"}</strong>
+                    {":"}
                   </p>
                   <blockquote className="border-l-2 pl-4 italic text-sm md:text-base text-muted-foreground leading-relaxed font-serif" style={{ borderColor: config.gold }}>
                     {"\u201COn the strength of one link in the cable, dependeth the might of the chain. Who knows when thou mayest be tested? So live that thou bearest the strain.\u201D"}
@@ -727,7 +757,13 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                     {"The chain connects the classes of 1977 and 2027, honoring the Naval Academy tradition of linking generations of graduates and reminding every officer that they are part of something larger than themselves."}
                   </p>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"Along the left edge of the slide is the immortal command \u201CDON'T GIVE UP THE SHIP,\u201D spoken by Captain James Lawrence in 1813 and carried forward through generations of naval officers. Today, those words remain a defining symbol of perseverance and duty, displayed prominently in Memorial Hall at the Naval Academy."}
+                    {"Along the left edge of the slide is the immortal command "}
+                    <strong className="font-semibold text-foreground">{"\u201CDON'T GIVE UP THE SHIP,\u201D"}</strong>
+                    {" spoken by "}
+                    <strong className="font-semibold text-foreground">{"Captain James Lawrence"}</strong>
+                    {" in 1813 and carried forward through generations of naval officers. Today, those words remain a defining symbol of perseverance and duty, displayed prominently in "}
+                    <strong className="font-semibold text-foreground">{"Memorial Hall"}</strong>
+                    {" at the Naval Academy."}
                   </p>
                 </div>
 
