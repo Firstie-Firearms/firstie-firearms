@@ -862,6 +862,94 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             </section>
+          ) : academy === "USMA" && classYear === "Class of 2027" ? (
+            <section className="container mx-auto px-4 py-8 md:py-16 border-t border-border">
+              <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 md:mb-4" style={{ color: config.gold }}>
+                {"USMA Class of 2027\u2019s Custom GLOCK"}
+              </h2>
+              <p className="text-center text-sm md:text-base font-bold mb-8 md:mb-12 text-balance" style={{ color: config.gold }}>
+                {"A Legacy Forged in Steel. A Tribute to Service. A Gift Worthy of a West Point Graduate."}
+              </p>
+
+              <div className="max-w-4xl mx-auto space-y-8">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"The United States Military Academy Class of 2027\u2019s Custom GLOCK is more than a firearm\u2014it is a commemorative heirloom created to honor one of life\u2019s greatest achievements: earning a commission as an officer in the United States Army."}
+                </p>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"Every pistol begins as a GLOCK and is transformed through an extensive deep-laser engraving process that captures the history, traditions, character, and fighting spirit of West Point and the Class of 2027. The slide is precision-engraved, polished to highlight every detail, and protected with a durable Cerakote coating designed to preserve the artwork for generations."}
+                </p>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the forward portion stands President George Washington, representing both the Washington Monument that overlooks the Plain at West Point and the original commander of the Continental Army\u2014the foundational leader of the force these cadets will one day lead. Next appears the iconic West Point tar bucket, the distinctive parade shako worn by cadets with its black plume. This tall, formal headdress has long symbolized the discipline, precision, and timeless traditions of the Corps of Cadets on parade."}
+                  </p>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Flowing next is the class motto: "}
+                    <strong className="font-semibold text-foreground">{"Earned, Not Given"}</strong>
+                    {". Unique to this class crest are the crossed M14 rifles held in the talons of the eagle. The bald eagle has long stood as a national symbol of strength, vigilance, and freedom; at West Point it also represents the Academy\u2019s enduring commitment to the defense of the nation. The crossed rifles evoke the Infantry\u2014the Queen of Battle\u2014and the aggressive, close-combat spirit that defines the Class of 2027. Completing the design at the aft of the slide is "}
+                    <strong className="font-semibold text-foreground">{"USMA"}</strong>
+                    {"."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Force"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The opposite side of the slide honors the combined-arms power of the modern Army that the Class of 2027 will lead. Toward the muzzle is an M1 Abrams main battle tank firing its cannon. Next appears an infantryman in the prone position, facing forward and ready to engage. Further aft is the barrel of an M777 howitzer, followed by an AH-64 Apache attack helicopter armed with Hellfire missiles, poised to strike. Completing the design at the rear is the word "}
+                    <strong className="font-semibold text-foreground">{"ARMY"}</strong>
+                    {"."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The top of the slide celebrates the United States Military Academy and the institution that forged the Class of 2027. A cadet sword runs the length of the slide. From rear to forward appears the helmet and sword of Athena\u2014the Greek goddess of wisdom and just warfare whose helmet has been a primary institutional symbol of West Point for well over a century, representing the fusion of intellectual excellence and martial skill. A banner bearing "}
+                    <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
+                    {" is incorporated into the design. Tucked with the sword is "}
+                    <strong className="font-semibold text-foreground">{"MDCCCII"}</strong>
+                    {", the Roman numerals for 1802, the year of West Point\u2019s founding."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Along one side rail appear olive leaves and olives\u2014traditional symbols of peace held in the talons of the eagle on both the Academy coat of arms and class crests. Here they frame the legacy pairing of "}
+                    <strong className="font-semibold text-foreground">{"77 / 27"}</strong>
+                    {", binding the Class of 2027 to its legacy class of 1977 and affirming the unbroken continuity of the Long Gray Line. On the opposite rail are oak leaves and acorns, classical symbols of strength, endurance, and resilience. Alongside them runs the enduring Academy motto "}
+                    <strong className="font-semibold text-foreground">{"Duty, Honor, Country"}</strong>
+                    {"\u2014the three words that have defined West Point\u2019s purpose and character since the coat of arms was formally adopted in 1898."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Custom Finishes and Upgrades"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The frame and complementary components receive a distinctive finish package selected to honor Army heritage while remaining fully functional. Performance upgrades are finished to match the commemorative theme so that the pistol is both a presentation piece and a battle-ready sidearm."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Presentation Worthy of the Occasion"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Each USMA Class of 2027 Custom GLOCK is housed in a purpose-built presentation case. The interior features Academy-inspired elements, dense closed-cell foam that securely holds the pistol and magazines, and a lower compartment for additional magazines and personal keepsakes. The case is built to protect a firearm that is meant to be carried, trained with, and passed down\u2014not merely displayed."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Whether purchased for a graduating cadet, a proud parent, a family member, a sponsor, or a mentor, the USMA Class of 2027\u2019s Custom GLOCK stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation."}
+                  </p>
+                </div>
+
+                <p className="text-center text-base md:text-lg font-bold text-balance" style={{ color: config.gold }}>
+                  {"Commemorate the Journey. Honor the Accomplishment. Establish the Legacy."}
+                </p>
+              </div>
+            </section>
           ) : (
             <section className="container mx-auto px-4 py-8 md:py-16 border-t border-border">
               <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 md:mb-10" style={{ color: config.gold }}>
