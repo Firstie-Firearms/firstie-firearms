@@ -24,6 +24,20 @@ export const COMMERCE_PRODUCTS: Record<string, CommerceProductMapping> = {
     year: "2027",
     sku: "USNA-2027-G19XV",
   },
+  // BigCommerce product 113 / variant 78
+  "usma-2027": {
+    key: "usma-2027",
+    academy: "USMA",
+    year: "2027",
+    sku: "USMA-2027-G19XV",
+  },
+  // BigCommerce product 114 / variant 79
+  "usafa-2027": {
+    key: "usafa-2027",
+    academy: "USAFA",
+    year: "2027",
+    sku: "USAFA-2027-G19XV",
+  },
 };
 
 export function getCommerceProduct(key: string) {

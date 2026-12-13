@@ -8,7 +8,6 @@ import {
   CURRENT_AVAILABLE_YEAR,
   academyCollectionHref,
   getComingSoonLabel,
-  isClassAvailable,
   isPreviewImageGrayedOut,
 } from "@/lib/academies"
 
@@ -65,7 +64,6 @@ export function MainHero() {
       <section className="container mx-auto px-4 py-8 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {(Object.keys(academyData) as Academy[]).map((academy, index) => {
-            const available = isClassAvailable(academy, CURRENT_AVAILABLE_YEAR)
             const grayedOut = isPreviewImageGrayedOut(academy, CURRENT_AVAILABLE_YEAR)
 
             return (
@@ -116,17 +114,17 @@ export function MainHero() {
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
-                          backgroundColor: academy === "USNA" ? "rgba(0, 0, 0, 0.72)" : undefined,
+                          backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
-                        {available ? "AVAILABLE NOW" : getComingSoonLabel(academy, CURRENT_AVAILABLE_YEAR)}
+                        {getComingSoonLabel(academy, CURRENT_AVAILABLE_YEAR)}
                       </div>
                       <div
                         className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
-                          backgroundColor: academy === "USNA" ? "rgba(0, 0, 0, 0.72)" : undefined,
+                          backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
                         {"LIMITED EDITION"}

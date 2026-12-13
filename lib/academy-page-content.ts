@@ -125,7 +125,7 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
       {
         question: "What classes are currently available in the West Point collection?",
         answer:
-          "Additional class years, beginning with the Class of 2027, appear on this page as their designs become available. Check back here for the latest status of each class.",
+          "The USMA Class of 2027 is the current commemorative edition and is available to order now. Additional class years appear on this page as they become available.",
       },
       {
         question: "Are the designs different for each graduating class?",
@@ -183,7 +183,7 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
       {
         question: "What classes are currently available in the Air Force Academy collection?",
         answer:
-          "Additional class years, beginning with the Class of 2027, appear on this page as their designs become available. Check back here for the latest status of each class.",
+          "The USAFA Class of 2027 is the current commemorative edition and is available to order now. Additional class years appear on this page as they become available.",
       },
       {
         question: "Are the designs different for each graduating class?",

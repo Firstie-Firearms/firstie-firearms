@@ -6,7 +6,13 @@ import { CommerceOrderButton, StickyOrderButton } from "@/components/sticky-orde
 import { ProductPhotoCarousel, type ProductPhoto } from "@/components/product-photo-carousel"
 import { ExpandableImage } from "@/components/expandable-image"
 import { SiteBreadcrumb, type SiteBreadcrumbItem } from "@/components/site-breadcrumb"
-import { academyCollectionHref, getComingSoonLabel, isClassAvailable, isPreviewImageGrayedOut } from "@/lib/academies"
+import {
+  academyCollectionHref,
+  getComingSoonLabel,
+  isClassAvailable,
+  isOrderableClass,
+  isPreviewImageGrayedOut,
+} from "@/lib/academies"
 import { commerceProductKey, isCommerceProductConfigured } from "@/lib/commerce-products"
 import type { Academy } from "@/types"
 import { AcademyDisclaimer } from "@/components/academy-disclaimer"
@@ -245,7 +251,8 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
   const productPhotos = getProductPhotos(academy, classYear)
   // Reunions pages (pageTitle set) represent the Class of 2030 — always
   // "coming soon" today, same as every other not-yet-released class/academy.
-  const available = !pageTitle && isClassAvailable(academy, classYear)
+  const isOrderable2027 = !pageTitle && isOrderableClass(academy, classYear)
+  const available = !pageTitle && (isClassAvailable(academy, classYear) || isOrderable2027)
   const comingSoonLabel = getComingSoonLabel(academy, classYear)
   // Reunions pages (pageTitle set) always follow the standard grayed-out
   // treatment; product pages defer to the shared exception (USNA Class of
@@ -303,7 +310,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
               </span>
             </div>
 
-            {isUsna2027Hero && (
+            {isOrderable2027 && (
               <div className="pt-1">
                 <h2 className="whitespace-pre-line text-lg font-semibold leading-[1.15]" style={{ color: config.gold }}>
                   {"Commemorative GLOCK\n19X V"}
@@ -322,7 +329,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             )}
-            {!pageTitle && !isUsna2027Hero && (
+            {!pageTitle && !isOrderable2027 && (
               <div className="pt-1">
                 <ReleaseNotificationRibbonButton
                   className="flex w-full items-center justify-center rounded-sm border px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest transition-all hover:opacity-80 active:scale-[0.98]"
@@ -358,7 +365,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 {pageTitle ?? classYear.replace(/\D/g, "")}
               </span>
             </div>
-            {isUsna2027Hero && (
+            {isOrderable2027 && (
               <div className="pt-1 text-center">
                 <h2 className="whitespace-pre-line text-lg font-semibold leading-[1.15]" style={{ color: config.gold }}>
                   {"Commemorative GLOCK\n19X V"}
@@ -377,7 +384,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             )}
-            {!pageTitle && !isUsna2027Hero && (
+            {!pageTitle && !isOrderable2027 && (
               <div className="pt-1">
                 <ReleaseNotificationRibbonButton
                   className="mx-auto flex w-full max-w-xs items-center justify-center rounded-sm border px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest transition-all hover:opacity-80 active:scale-[0.98]"
@@ -611,7 +618,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </ul>
               </div>
 
-              {academy === "USNA" && classYear === "Class of 2027" && (
+              {isOrderable2027 && (
                 /* Purchase Restrictions */
                 <div className="space-y-2 pt-4 border-t border-border">
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Purchase Restrictions</h3>
@@ -923,7 +930,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
             </ul>
           </div>
 
-          {academy === "USNA" && classYear === "Class of 2027" && (
+          {isOrderable2027 && (
             /* Purchase Restrictions */
             <div className="space-y-2 pt-4 border-t border-border">
               <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Purchase Restrictions</h3>
