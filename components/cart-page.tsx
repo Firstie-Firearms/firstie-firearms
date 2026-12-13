@@ -85,7 +85,12 @@ export function CartPage() {
 
             <aside className="h-fit border border-border bg-card p-6 lg:sticky lg:top-28" aria-labelledby="order-summary-heading">
               <div className="flex flex-col gap-5">
-                <h2 id="order-summary-heading" className="text-xl font-semibold">Order summary</h2>
+                <div className="flex items-center justify-between gap-4">
+                  <h2 id="order-summary-heading" className="text-xl font-semibold">Order summary</h2>
+                  <Link href="/" className="text-sm underline underline-offset-4 hover:text-muted-foreground">
+                    Continue shopping
+                  </Link>
+                </div>
                 <div className="flex flex-col gap-3 text-sm">
                   <div className="flex justify-between gap-4"><span className="text-muted-foreground">Subtotal</span><span>{money(cart.subtotal, cart.currency)}</span></div>
                   <div className="flex justify-between gap-4"><span className="text-muted-foreground">Shipping</span><span>Calculated at checkout</span></div>
