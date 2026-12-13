@@ -882,12 +882,20 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <div className="space-y-3">
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the forward portion stands President George Washington, representing both the Washington Monument that overlooks the Plain at West Point and the original commander of the Continental Army\u2014the foundational leader of the force these cadets will one day lead. Next appears the iconic West Point tar bucket, the distinctive parade shako worn by cadets with its black plume. This tall, formal headdress has long symbolized the discipline, precision, and timeless traditions of the Corps of Cadets on parade."}
+                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the forward portion stands "}
+                    <strong className="font-semibold text-foreground">{"President George Washington"}</strong>
+                    {", representing both the Washington Monument that overlooks the Plain at West Point and the original commander of the Continental Army\u2014the foundational leader of the force these cadets will one day lead. Next appears the iconic West Point "}
+                    <strong className="font-semibold text-foreground">{"tar bucket"}</strong>
+                    {", the distinctive parade shako worn by cadets with its black plume. This tall, formal headdress has long symbolized the discipline, precision, and timeless traditions of the Corps of Cadets on parade."}
                   </p>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Flowing next is the class motto: "}
                     <strong className="font-semibold text-foreground">{"Earned, Not Given"}</strong>
-                    {". Unique to this class crest are the crossed M14 rifles held in the talons of the eagle. The bald eagle has long stood as a national symbol of strength, vigilance, and freedom; at West Point it also represents the Academy\u2019s enduring commitment to the defense of the nation. The crossed rifles evoke the Infantry\u2014the Queen of Battle\u2014and the aggressive, close-combat spirit that defines the Class of 2027. Completing the design at the aft of the slide is "}
+                    {". Unique to this class crest are the "}
+                    <strong className="font-semibold text-foreground">{"crossed M14 rifles"}</strong>
+                    {" held in the talons of the "}
+                    <strong className="font-semibold text-foreground">{"eagle"}</strong>
+                    {". The bald eagle has long stood as a national symbol of strength, vigilance, and freedom; at West Point it also represents the Academy\u2019s enduring commitment to the defense of the nation. The crossed rifles evoke the Infantry\u2014the Queen of Battle\u2014and the aggressive, close-combat spirit that defines the Class of 2027. Completing the design at the aft of the slide is "}
                     <strong className="font-semibold text-foreground">{"USMA"}</strong>
                     {"."}
                   </p>
@@ -896,7 +904,15 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <div className="space-y-3">
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Force"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The opposite side of the slide honors the combined-arms power of the modern Army that the Class of 2027 will lead. Toward the muzzle is an M1 Abrams main battle tank firing its cannon. Next appears an infantryman in the prone position, facing forward and ready to engage. Further aft is the barrel of an M777 howitzer, followed by an AH-64 Apache attack helicopter armed with Hellfire missiles, poised to strike. Completing the design at the rear is the word "}
+                    {"The opposite side of the slide honors the combined-arms power of the modern Army that the Class of 2027 will lead. Toward the muzzle is an "}
+                    <strong className="font-semibold text-foreground">{"M1 Abrams main battle tank"}</strong>
+                    {" firing its cannon. Next appears an "}
+                    <strong className="font-semibold text-foreground">{"infantryman"}</strong>
+                    {" in the prone position, facing forward and ready to engage. Further aft is the barrel of an "}
+                    <strong className="font-semibold text-foreground">{"M777 howitzer"}</strong>
+                    {", followed by an "}
+                    <strong className="font-semibold text-foreground">{"AH-64 Apache attack helicopter"}</strong>
+                    {" armed with Hellfire missiles, poised to strike. Completing the design at the rear is the word "}
                     <strong className="font-semibold text-foreground">{"ARMY"}</strong>
                     {"."}
                   </p>
@@ -905,7 +921,11 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <div className="space-y-3">
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The top of the slide celebrates the United States Military Academy and the institution that forged the Class of 2027. A cadet sword runs the length of the slide. From rear to forward appears the helmet and sword of Athena\u2014the Greek goddess of wisdom and just warfare whose helmet has been a primary institutional symbol of West Point for well over a century, representing the fusion of intellectual excellence and martial skill. A banner bearing "}
+                    {"The top of the slide celebrates the United States Military Academy and the institution that forged the Class of 2027. A "}
+                    <strong className="font-semibold text-foreground">{"cadet sword"}</strong>
+                    {" runs the length of the slide. From rear to forward appears the "}
+                    <strong className="font-semibold text-foreground">{"helmet and sword of Athena"}</strong>
+                    {"\u2014the Greek goddess of wisdom and just warfare whose helmet has been a primary institutional symbol of West Point for well over a century, representing the fusion of intellectual excellence and martial skill. A banner bearing "}
                     <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
                     {" is incorporated into the design. Tucked with the sword is "}
                     <strong className="font-semibold text-foreground">{"MDCCCII"}</strong>
@@ -916,9 +936,13 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <div className="space-y-3">
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"Along one side rail appear olive leaves and olives\u2014traditional symbols of peace held in the talons of the eagle on both the Academy coat of arms and class crests. Here they frame the legacy pairing of "}
+                    {"Along one side rail appear "}
+                    <strong className="font-semibold text-foreground">{"olive leaves and olives"}</strong>
+                    {"\u2014traditional symbols of peace held in the talons of the eagle on both the Academy coat of arms and class crests. Here they frame the legacy pairing of "}
                     <strong className="font-semibold text-foreground">{"77 / 27"}</strong>
-                    {", binding the Class of 2027 to its legacy class of 1977 and affirming the unbroken continuity of the Long Gray Line. On the opposite rail are oak leaves and acorns, classical symbols of strength, endurance, and resilience. Alongside them runs the enduring Academy motto "}
+                    {", binding the Class of 2027 to its legacy class of 1977 and affirming the unbroken continuity of the Long Gray Line. On the opposite rail are "}
+                    <strong className="font-semibold text-foreground">{"oak leaves and acorns"}</strong>
+                    {", classical symbols of strength, endurance, and resilience. Alongside them runs the enduring Academy motto "}
                     <strong className="font-semibold text-foreground">{"Duty, Honor, Country"}</strong>
                     {"\u2014the three words that have defined West Point\u2019s purpose and character since the coat of arms was formally adopted in 1898."}
                   </p>
