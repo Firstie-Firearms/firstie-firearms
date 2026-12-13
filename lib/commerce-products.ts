@@ -32,6 +32,20 @@ export const COMMERCE_PRODUCTS: Record<string, CommerceProductMapping> = {
     productId: isProduction ? 112 : 118,
     variantId: isProduction ? 77 : 83,
   },
+  "usma-2027": {
+    key: "usma-2027",
+    academy: "USMA",
+    year: "2027",
+    productId: 113,
+    variantId: 78,
+  },
+  "usafa-2027": {
+    key: "usafa-2027",
+    academy: "USAFA",
+    year: "2027",
+    productId: 114,
+    variantId: 79,
+  },
 };
 
 export function getCommerceProduct(key: string) {
