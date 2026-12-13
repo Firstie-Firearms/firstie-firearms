@@ -769,6 +769,102 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             </section>
+          ) : academy === "USAFA" && classYear === "Class of 2027" ? (
+            <section className="container mx-auto px-4 py-8 md:py-16 border-t border-border">
+              <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 md:mb-4" style={{ color: config.gold }}>
+                {"USAFA Class of 2027\u2019s Custom GLOCK"}
+              </h2>
+              <p className="text-center text-sm md:text-base font-bold mb-8 md:mb-12 text-balance" style={{ color: config.gold }}>
+                {"A Legacy Forged in Steel. A Tribute to Service. A Gift Worthy of an Air Force Academy Graduate."}
+              </p>
+
+              <div className="max-w-4xl mx-auto space-y-8">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"The United States Air Force Academy Class of 2027\u2019s Custom GLOCK is more than a firearm\u2014it is a commemorative heirloom created to honor one of life\u2019s greatest achievements: earning a commission as an officer in the United States Air Force or Space Force."}
+                </p>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"Every pistol begins as a GLOCK and is transformed through an extensive deep-laser engraving process that captures the history, traditions, character, and future of the Air Force Academy and the Class of 2027. The slide is precision-engraved, polished to highlight every detail, and protected with a durable Cerakote coating designed to preserve the artwork for generations."}
+                </p>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the muzzle is the iconic shark mouth\u2014made famous on the P-40 Warhawk, the aircraft flown by their Class Exemplar, Lieutenant Colonel William E. Dyess. It embodies the tenacity, ferocity, and aggressive posture the class carries into service. Flowing next is the class motto in a ribbon: "}
+                    <strong className="font-semibold text-foreground">{"OMNIA MERUNTUR NIHIL DATUR"}</strong>
+                    {" (\u201CAll Earned, Nothing Given\u201D). Centered on the slide is the P-40 itself, the aircraft of Lieutenant Colonel William E. Dyess."}
+                  </p>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Behind the aircraft rises art inspired by the Cadet Chapel, set against the Colorado mountains with the sun setting over the Rampart Range\u2014the landscape that shaped these cadets. Completing the design at the aft of the slide is the name "}
+                    <strong className="font-semibold text-foreground">{"SCOURGE"}</strong>
+                    {"."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Scourge \u2014 The Class Exemplar"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Lieutenant Colonel William E. Dyess stands at the heart of this pistol because he stands at the heart of the Class of 2027. As commander of the 21st Pursuit Squadron in the Philippines, Dyess flew his P-40 Warhawk with relentless aggression against overwhelming odds, earning the nickname \u201COne Man Scourge of the Japanese.\u201D When ordered to evacuate before the fall of Bataan, he refused, choosing to remain with his men. He endured the Bataan Death March, survived brutal captivity, and helped lead one of the largest successful POW escapes of the Pacific War. He returned to flying only to die at age 27 while deliberately steering a crippled aircraft away from civilians."}
+                  </p>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Dyess embodies Integrity First, Service Before Self, and Excellence in All We Do. He is placed at the center of the slide as the living standard the Class of 2027 chose to emulate\u2014proof that one determined officer can bear the strain and still inspire generations."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Force"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The opposite side of the slide honors the domains and communities into which the Class of 2027 will commission. From the rear forward: "}
+                    <strong className="font-semibold text-foreground">{"USAFA"}</strong>
+                    {" stacked in matching style; a Minuteman intercontinental ballistic missile representing the nuclear triad and strategic deterrence; a satellite symbolizing the space and orbital missions of both the Air Force and Space Force; an F-22 Raptor; and a KC-135 conducting aerial refueling\u2014depicting the continuous support Air Force Academy graduates provide one another across every mission and every theater."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The top of the slide celebrates the United States Air Force Academy and the institution that forged the Class of 2027. A U.S. Air Force Cadet Saber runs the length of the slide, framed by lightning bolts. Over the hilt rests the Prop and Wings\u2014the insignia earned at Recognition that marks a cadet\u2019s full acceptance into the Cadet Wing and ties every graduate to the aviation heritage of the Army Air Service and Army Air Corps. Polaris, the North Star, appears as it does on the class crest, offering constant counsel and moral guidance to cadets and to the officers they will become. A banner bearing "}
+                    <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
+                    {" bridges the design and marks the transition from cadet to commissioned officer."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Along the side rails appear the distinctive cloud insignia worn on cadet shoulder boards. One side carries the legacy pairing "}
+                    <strong className="font-semibold text-foreground">{"27 / 77"}</strong>
+                    {", binding the Class of 2027 to its legacy class of 1977 and affirming the Academy tradition that each class is a link in a continuous chain of service. The opposite rail bears the enduring Academy identifier "}
+                    <strong className="font-semibold text-foreground">{"Fast. Neat. Average."}</strong>
+                    {"\u2014the first half of the classic response \u201CFriendly. Good. Good.\u201D Born from the old Cadet Food Acceptability Report and carried forward as a quiet recognition signal among graduates, the phrase has been used for decades as a discreet way for Academy graduates to identify one another, including in the most demanding circumstances."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Custom Finishes and Upgrades"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The frame and complementary components receive a distinctive finish package selected to honor Air Force and Space Force heritage while remaining fully functional. Performance upgrades are finished to match the commemorative theme so that the pistol is both a presentation piece and a battle-ready sidearm."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Presentation Worthy of the Occasion"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Each USAFA Class of 2027 Custom GLOCK is housed in a purpose-built presentation case. The interior features Academy-inspired elements, dense closed-cell foam that securely holds the pistol and magazines, and a lower compartment for additional magazines and personal keepsakes. The case is built to protect a firearm that is meant to be carried, trained with, and passed down\u2014not merely displayed."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Whether purchased for a graduating cadet, a proud parent, a family member, a sponsor, or a mentor, the USAFA Class of 2027\u2019s Custom GLOCK stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation in air, space, and cyberspace."}
+                  </p>
+                </div>
+
+                <p className="text-center text-base md:text-lg font-bold text-balance" style={{ color: config.gold }}>
+                  {"Commemorate the Journey. Honor the Accomplishment. Establish the Legacy."}
+                </p>
+              </div>
+            </section>
           ) : (
             <section className="container mx-auto px-4 py-8 md:py-16 border-t border-border">
               <h2 className="text-2xl md:text-3xl font-bold text-center mb-6 md:mb-10" style={{ color: config.gold }}>
