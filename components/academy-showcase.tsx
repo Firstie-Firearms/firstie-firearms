@@ -704,7 +704,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The right side of the slide honors the warfare communities that many members of the Class of 2027 will enter upon graduation. A "}
                     <strong className="font-semibold text-foreground">{"United States Marine"}</strong>
-                    {" leads from the front, representing the Corps' warrior ethos. Behind him are symbols of the Navy's modern fighting force: an "}
+                    {" leads from the front, representing the Corps' warrior ethos. Depicted is "}
+  <strong className="font-semibold text-foreground">{"Lieutenant Colonel William G. Leftwich, Jr."}</strong>
+  {", United States Naval Academy Class of 1953, a Navy Cross recipient who was killed in action in Vietnam while personally leading the emergency extraction of one of his reconnaissance teams. Behind him are symbols of the Navy's modern fighting force: an "}
                     <strong className="font-semibold text-foreground">{"Arleigh Burke-class destroyer"}</strong>
                     {" for the Surface Navy, a "}
                     <strong className="font-semibold text-foreground">{"Virginia-class fast attack submarine"}</strong>
