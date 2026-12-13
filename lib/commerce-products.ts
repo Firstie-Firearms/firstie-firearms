@@ -36,8 +36,8 @@ export const COMMERCE_PRODUCTS: Record<string, CommerceProductMapping> = {
     key: "usma-2027",
     academy: "USMA",
     year: "2027",
-    productId: isProduction ? 113 : 118,
-    variantId: isProduction ? 78 : 83,
+    productId: 113,
+    variantId: 78,
   },
 };
 
