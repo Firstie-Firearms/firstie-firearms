@@ -247,7 +247,8 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
   // "coming soon" today, same as every other not-yet-released class/academy.
   const available =
     !pageTitle &&
-    (isClassAvailable(academy, classYear) || (academy === "USMA" && classYear === "Class of 2027"))
+    (isClassAvailable(academy, classYear) ||
+      ((academy === "USMA" || academy === "USAFA") && classYear === "Class of 2027"))
   const comingSoonLabel = getComingSoonLabel(academy, classYear)
   // Reunion pages stay grayed out; configured products are shown in full color.
   const heroImageGrayedOut = pageTitle ? true : !available && isPreviewImageGrayedOut(academy, classYear)

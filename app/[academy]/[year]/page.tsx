@@ -34,8 +34,8 @@ function getPageSeo(academyKey: string, year: string): { title: string; descript
     return {
       title: "USAFA Class of 2027 Graduation Gift | Firstie Firearms",
       description:
-        "Get updates on the USAFA Class of 2027 commemorative pistol, a made-to-order commissioning gift inspired by Air Force Academy traditions.",
-      h1: "USAFA Class of 2027 Commemorative Pistol",
+        "Discover the made-to-order USAFA Class of 2027 commemorative GLOCK 19X V, featuring class-inspired engraving, custom Cerakote, and a two-level presentation case.",
+      h1: "USAFA Class of 2027 Commemorative GLOCK 19X V",
     }
   }
   // Generic fallback for future class years
@@ -123,7 +123,8 @@ export default async function AcademyPage({ params }: AcademyPageProps) {
     { name: classCrumbLabel, url: canonicalUrl },
   ])
 
-  const isOrderable2027 = (academyKey === "USNA" || academyKey === "USMA") && year === "2027"
+  const isOrderable2027 =
+    (academyKey === "USNA" || academyKey === "USMA" || academyKey === "USAFA") && year === "2027"
   const productSchema = isOrderable2027
     ? {
         "@context": "https://schema.org",
@@ -132,7 +133,9 @@ export default async function AcademyPage({ params }: AcademyPageProps) {
         description:
           academyKey === "USNA"
             ? "Made-to-order USNA Class of 2027 commemorative GLOCK 19X V featuring class-inspired engraving, Tungsten and Burnt Bronze Cerakote, Overwatch Precision DAT trigger shoe, SLR Rifleworks magwell, and a custom two-level presentation case."
-            : "Made-to-order USMA Class of 2027 commemorative GLOCK 19X V featuring class-inspired engraving, custom Cerakote, upgraded components, and a two-level presentation case.",
+            : academyKey === "USMA"
+              ? "Made-to-order USMA Class of 2027 commemorative GLOCK 19X V featuring class-inspired engraving, custom Cerakote, upgraded components, and a two-level presentation case."
+              : "Made-to-order USAFA Class of 2027 commemorative GLOCK 19X V featuring class-inspired engraving, custom Cerakote, upgraded components, and a two-level presentation case.",
         brand: { "@type": "Brand", name: "Firstie Firearms" },
         category: "Commemorative Firearms",
         url: canonicalUrl,
