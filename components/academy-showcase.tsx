@@ -799,7 +799,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Behind the aircraft rises art inspired by the "}
                     <strong className="font-semibold text-foreground">{"Cadet Chapel"}</strong>
-                    {", set against the Colorado mountains with the sun setting over the Rampart Range\u2014the landscape that shaped these cadets. Completing the design at the aft of the slide is the name "}
+                    {", set against the Colorado mountains with the sun setting over the "}
+                    <strong className="font-semibold text-foreground">{"Rampart Range"}</strong>
+                    {"\u2014the landscape that shaped these cadets. Completing the design at the aft of the slide is the name "}
                     <strong className="font-semibold text-foreground">{"SCOURGE"}</strong>
                     {"."}
                   </p>
