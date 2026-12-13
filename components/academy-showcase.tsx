@@ -786,12 +786,20 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <div className="space-y-3">
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the muzzle is the iconic shark mouth\u2014made famous on the P-40 Warhawk, the aircraft flown by their Class Exemplar, Lieutenant Colonel William E. Dyess. It embodies the tenacity, ferocity, and aggressive posture the class carries into service. Flowing next is the class motto in a ribbon: "}
+                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the muzzle is the iconic "}
+                    <strong className="font-semibold text-foreground">{"shark mouth"}</strong>
+                    {"\u2014made famous on the "}
+                    <strong className="font-semibold text-foreground">{"P-40 Warhawk"}</strong>
+                    {", the aircraft flown by their Class Exemplar, "}
+                    <strong className="font-semibold text-foreground">{"Lieutenant Colonel William E. Dyess"}</strong>
+                    {". It embodies the tenacity, ferocity, and aggressive posture the class carries into service. Flowing next is the class motto in a ribbon: "}
                     <strong className="font-semibold text-foreground">{"OMNIA MERUNTUR NIHIL DATUR"}</strong>
                     {" (\u201CAll Earned, Nothing Given\u201D). Centered on the slide is the P-40 itself, the aircraft of Lieutenant Colonel William E. Dyess."}
                   </p>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"Behind the aircraft rises art inspired by the Cadet Chapel, set against the Colorado mountains with the sun setting over the Rampart Range\u2014the landscape that shaped these cadets. Completing the design at the aft of the slide is the name "}
+                    {"Behind the aircraft rises art inspired by the "}
+                    <strong className="font-semibold text-foreground">{"Cadet Chapel"}</strong>
+                    {", set against the Colorado mountains with the sun setting over the Rampart Range\u2014the landscape that shaped these cadets. Completing the design at the aft of the slide is the name "}
                     <strong className="font-semibold text-foreground">{"SCOURGE"}</strong>
                     {"."}
                   </p>
@@ -812,14 +820,30 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The opposite side of the slide honors the domains and communities into which the Class of 2027 will commission. From the rear forward: "}
                     <strong className="font-semibold text-foreground">{"USAFA"}</strong>
-                    {" stacked in matching style; a Minuteman intercontinental ballistic missile representing the nuclear triad and strategic deterrence; a satellite symbolizing the space and orbital missions of both the Air Force and Space Force; an F-22 Raptor; and a KC-135 conducting aerial refueling\u2014depicting the continuous support Air Force Academy graduates provide one another across every mission and every theater."}
+                    {" stacked in matching style; a "}
+                    <strong className="font-semibold text-foreground">{"Minuteman intercontinental ballistic missile"}</strong>
+                    {" representing the nuclear triad and strategic deterrence; a "}
+                    <strong className="font-semibold text-foreground">{"satellite"}</strong>
+                    {" symbolizing the space and orbital missions of both the Air Force and Space Force; an "}
+                    <strong className="font-semibold text-foreground">{"F-22 Raptor"}</strong>
+                    {"; and a "}
+                    <strong className="font-semibold text-foreground">{"KC-135"}</strong>
+                    {" conducting aerial refueling\u2014depicting the continuous support Air Force Academy graduates provide one another across every mission and every theater."}
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The top of the slide celebrates the United States Air Force Academy and the institution that forged the Class of 2027. A U.S. Air Force Cadet Saber runs the length of the slide, framed by lightning bolts. Over the hilt rests the Prop and Wings\u2014the insignia earned at Recognition that marks a cadet\u2019s full acceptance into the Cadet Wing and ties every graduate to the aviation heritage of the Army Air Service and Army Air Corps. Polaris, the North Star, appears as it does on the class crest, offering constant counsel and moral guidance to cadets and to the officers they will become. A banner bearing "}
+                    {"The top of the slide celebrates the United States Air Force Academy and the institution that forged the Class of 2027. A "}
+                    <strong className="font-semibold text-foreground">{"U.S. Air Force Cadet Saber"}</strong>
+                    {" runs the length of the slide, framed by "}
+                    <strong className="font-semibold text-foreground">{"lightning bolts"}</strong>
+                    {". Over the hilt rests the "}
+                    <strong className="font-semibold text-foreground">{"Prop and Wings"}</strong>
+                    {"\u2014the insignia earned at Recognition that marks a cadet\u2019s full acceptance into the Cadet Wing and ties every graduate to the aviation heritage of the Army Air Service and Army Air Corps. "}
+                    <strong className="font-semibold text-foreground">{"Polaris"}</strong>
+                    {", the North Star, appears as it does on the class crest, offering constant counsel and moral guidance to cadets and to the officers they will become. A banner bearing "}
                     <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
                     {" bridges the design and marks the transition from cadet to commissioned officer."}
                   </p>
@@ -828,7 +852,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <div className="space-y-3">
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"Along the side rails appear the distinctive cloud insignia worn on cadet shoulder boards. One side carries the legacy pairing "}
+                    {"Along the side rails appear the distinctive "}
+                    <strong className="font-semibold text-foreground">{"cloud insignia"}</strong>
+                    {" worn on cadet shoulder boards. One side carries the legacy pairing "}
                     <strong className="font-semibold text-foreground">{"27 / 77"}</strong>
                     {", binding the Class of 2027 to its legacy class of 1977 and affirming the Academy tradition that each class is a link in a continuous chain of service. The opposite rail bears the enduring Academy identifier "}
                     <strong className="font-semibold text-foreground">{"Fast. Neat. Average."}</strong>
