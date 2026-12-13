@@ -439,12 +439,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
         </main>
       </div>
 
-      {/* Delivery Batch Banner — full viewport width, outside sidebar layout.
-          Only USNA's Class of 2027 is close enough to release to show
-          delivery batches; USMA/USAFA's Class of 2027 (and every other
-          not-yet-available class) shows the standard "Sign Up for Release
-          Update" ribbon instead. */}
-      {academy === "USNA" && classYear === "Class of 2027" ? (
+  {/* Delivery Batch Banner — full viewport width, outside sidebar layout.
+  Shown for every academy's Class of 2027; other classes show a plain ribbon. */}
+  {classYear === "Class of 2027" ? (
         <div className="w-full border-y border-white/10" style={{ backgroundColor: config.color }}>
           <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:px-8 sm:py-2.5">
             <p className="w-full text-center font-sans text-sm font-bold sm:w-auto" style={{ color: config.gold }}>
