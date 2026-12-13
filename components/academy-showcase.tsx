@@ -451,7 +451,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
               Graduation and Commissioning Delivery Batch
             </p>
             <div className="flex items-baseline gap-2 whitespace-nowrap">
-              <span className="text-[10px] font-sans uppercase tracking-wider text-white/50">Order Deadline</span>
+              <span className="text-[10px] font-sans uppercase tracking-wider text-white/50">Batch Deadline</span>
               <span className="font-sans text-xs font-semibold text-white">April 1, 2027</span>
             </div>
             <div className="flex items-baseline gap-2 whitespace-nowrap">
