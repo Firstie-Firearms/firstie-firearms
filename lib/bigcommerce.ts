@@ -24,6 +24,15 @@ type BigCommerceItem = {
   }>
 }
 
+type BigCommerceCatalogProduct = {
+  id: number
+  sku?: string
+  variants?: Array<{
+    id: number
+    sku?: string
+  }>
+}
+
 type BigCommerceCart = {
   id: string
   currency?: {
@@ -185,6 +194,21 @@ export function normalizeCart(
       cart.currency?.code ??
       "USD",
   }
+}
+
+export async function getProductBySku(sku: string) {
+  const params = new URLSearchParams({ sku, include: "variants" })
+  const products = await request<BigCommerceCatalogProduct[]>(
+    `/catalog/products?${params.toString()}`,
+  )
+  const product = products.find((candidate) => candidate.sku === sku)
+  const variant = product?.variants?.find((candidate) => candidate.sku === sku)
+
+  if (!product || !variant) {
+    throw new BigCommerceError("The requested product SKU was not found.", 404)
+  }
+
+  return { productId: product.id, variantId: variant.id }
 }
 
 export async function createCart(

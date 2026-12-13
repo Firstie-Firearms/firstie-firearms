@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { cookies } from "next/headers"
-import { addCartItem, createCart, getCart, isBigCommerceNotFound, commerceErrorStatus } from "@/lib/bigcommerce"
+import { addCartItem, createCart, getCart, getProductBySku, isBigCommerceNotFound, commerceErrorStatus } from "@/lib/bigcommerce"
 import { getCommerceProduct } from "@/lib/commerce-products"
 import { CART_COOKIE, CART_COOKIE_OPTIONS } from "@/lib/cart-cookie"
 
@@ -15,10 +15,11 @@ export async function POST(request: Request) {
     }
 
     const product = getCommerceProduct(body.productKey)
-    if (!product?.productId || !product.variantId) {
+    if (!product?.sku) {
       return NextResponse.json({ message: "This product is not yet available to order online." }, { status: 409 })
     }
 
+    const { productId, variantId } = await getProductBySku(product.sku)
     const quantity = Number(body.quantity)
     const cookieStore = await cookies()
     const existingCartId = cookieStore.get(CART_COOKIE)?.value
@@ -28,12 +29,12 @@ export async function POST(request: Request) {
       try {
         const existingCart = await getCart(existingCartId)
         const existingQuantity = existingCart.items
-          .filter((item) => item.productId === product.productId && item.variantId === product.variantId)
+          .filter((item) => item.productId === productId && item.variantId === variantId)
           .reduce((total, item) => total + item.quantity, 0)
         if (existingQuantity + quantity > MAX_QUANTITY) {
           return NextResponse.json({ message: `Quantity cannot exceed ${MAX_QUANTITY}.` }, { status: 400 })
         }
-        cart = await addCartItem(existingCartId, product.productId, product.variantId, quantity)
+        cart = await addCartItem(existingCartId, productId, variantId, quantity)
       } catch (error) {
         if (!isBigCommerceNotFound(error)) throw error
         cookieStore.delete(CART_COOKIE)
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
       if (quantity > MAX_QUANTITY) {
         return NextResponse.json({ message: `Quantity cannot exceed ${MAX_QUANTITY}.` }, { status: 400 })
       }
-      cart = await createCart(product.productId, product.variantId, quantity)
+      cart = await createCart(productId, variantId, quantity)
       cookieStore.set(CART_COOKIE, cart.id, CART_COOKIE_OPTIONS)
     }
 
