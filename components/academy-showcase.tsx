@@ -705,7 +705,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                     {"The right side of the slide honors the warfare communities that many members of the Class of 2027 will enter upon graduation. A "}
                     <strong className="font-semibold text-foreground">{"United States Marine"}</strong>
                     {" leads from the front, representing the Corps' warrior ethos. Depicted is "}
-  <strong className="font-semibold text-foreground">{"Lieutenant Colonel William G. Leftwich, Jr."}</strong>
+  {"Lieutenant Colonel William G. Leftwich, Jr."}
   {", United States Naval Academy Class of 1953, a Navy Cross recipient who was killed in action in Vietnam while personally leading the emergency extraction of one of his reconnaissance teams. Behind him are symbols of the Navy's modern fighting force: an "}
                     <strong className="font-semibold text-foreground">{"Arleigh Burke-class destroyer"}</strong>
                     {" for the Surface Navy, a "}
@@ -749,7 +749,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                     {"Running between both sides of the slide is an "}
                     <strong className="font-semibold text-foreground">{"engraved chain"}</strong>
                     {" inspired by the "}
-                    <strong className="font-semibold text-foreground">{"Fifth Law of the Navy"}</strong>
+                    {"Fifth Law of the Navy"}
                     {":"}
                   </p>
                   <blockquote className="border-l-2 pl-4 italic text-sm md:text-base text-muted-foreground leading-relaxed font-serif" style={{ borderColor: config.gold }}>
@@ -762,9 +762,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                     {"Along the left edge of the slide is the immortal command "}
                     <strong className="font-semibold text-foreground">{"\u201CDON'T GIVE UP THE SHIP,\u201D"}</strong>
                     {" spoken by "}
-                    <strong className="font-semibold text-foreground">{"Captain James Lawrence"}</strong>
+                    {"Captain James Lawrence"}
                     {" in 1813 and carried forward through generations of naval officers. Today, those words remain a defining symbol of perseverance and duty, displayed prominently in "}
-                    <strong className="font-semibold text-foreground">{"Memorial Hall"}</strong>
+                    {"Memorial Hall"}
                     {" at the Naval Academy."}
                   </p>
                 </div>
