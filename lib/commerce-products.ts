@@ -11,8 +11,12 @@ export interface CommerceProductMapping {
   sku?: string;
 }
 
-// Reserved for explicit integration testing. Public commerce mappings below
-// always use the live catalog products, including in development.
+// Outside of production, point at BigCommerce's $0 "Integration Test
+// Product – DO NOT PURCHASE" (id 118, variant 83) so the full checkout flow,
+// including real payment, can be exercised safely. Production always uses
+// the real product/variant below.
+const isProduction = process.env.NODE_ENV === "production";
+
 export const CHECKOUT_TEST_PRODUCT = {
   productId: 118,
   variantId: 83,
@@ -25,8 +29,8 @@ export const COMMERCE_PRODUCTS: Record<string, CommerceProductMapping> = {
     key: "usna-2027",
     academy: "USNA",
     year: "2027",
-    productId: 112,
-    variantId: 77,
+    productId: isProduction ? 112 : 118,
+    variantId: isProduction ? 77 : 83,
   },
   "usma-2027": {
     key: "usma-2027",

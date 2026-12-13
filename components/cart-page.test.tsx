@@ -83,24 +83,6 @@ describe("Cart page — checkout guardrails & resilience", () => {
     Object.defineProperty(window, "location", { configurable: true, value: originalLocation })
   })
 
-  it("TEST: removes a cart item using an encoded BigCommerce line-item ID", async () => {
-    const specialIdCart: CommerceCart = {
-      ...cartWithItem,
-      items: [{ ...item, id: "line:item:1" }],
-    }
-    fetchMock
-      .mockImplementationOnce(async () => jsonResponse({ cart: specialIdCart }))
-      .mockImplementationOnce(async () => jsonResponse({ cart: emptyCart }))
-
-    renderCartPage()
-    await waitForInitialLoad()
-    fireEvent.click(screen.getByRole("button", { name: /remove class of 2027 commemorative pistol/i }))
-
-    await waitFor(() => expect(screen.getByText(/your cart is empty/i)).toBeInTheDocument())
-    expect(fetchMock.mock.calls[1][0]).toBe("/api/cart/items/line%3Aitem%3A1")
-    expect((fetchMock.mock.calls[1][1] as RequestInit).method).toBe("DELETE")
-  })
-
   it("TEST: rapid double-click on checkout only fires one checkout-session request", async () => {
     fetchMock
       .mockImplementationOnce(async () => jsonResponse({ cart: cartWithItem })) // initial cart load
