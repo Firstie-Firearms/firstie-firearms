@@ -111,9 +111,9 @@ export function AgeGate({ onVerified }: { onVerified?: () => void }) {
           <Image
             src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/firstie_firearms_logo_transparent-qz4KbeTUSjr6grAxHDEtDGNMFyyrzZ.png"
             alt="Firstie Firearms"
-            width={320}
-            height={160}
-            className="object-contain"
+            width={1650}
+            height={380}
+            className="h-auto w-full max-w-80 object-contain"
             priority
           />
         </div>

@@ -95,7 +95,7 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className="bg-background" data-age-gate="pending">
+    <html lang="en" className="bg-background" data-age-gate="pending" suppressHydrationWarning>
       <head>
         {/*
           Blocking, synchronous script — runs before <body> paints and
