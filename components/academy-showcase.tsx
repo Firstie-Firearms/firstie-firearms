@@ -150,6 +150,11 @@ const USNA_2027_PHOTOS_BY_NUMBER: ProductPhoto[] = [
 
 const USNA_2027_PHOTOS = USNA_2027_PHOTO_ORDER.map((number) => USNA_2027_PHOTOS_BY_NUMBER[number - 1])
 
+  const USMA_2027_PHOTOS: ProductPhoto[] = Array.from({ length: 8 }, (_, index) => ({
+  src: `/images/usma-2027-gallery-${index + 1}.svg`,
+  alt: `USMA Class of 2027 custom GLOCK 19X V \u2014 photo ${index + 1} of 8`,
+  }))
+
 /**
  * Images embedded in the USNA Class of 2027 description copy, in the order
  * they appear on the page: the two full-pistol profiles, then the five slide
@@ -267,6 +272,10 @@ const USAFA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
 function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
   if (academy === "USNA" && classYear === "Class of 2027") {
     return USNA_2027_PHOTOS
+  }
+
+  if (academy === "USMA" && classYear === "Class of 2027") {
+  return USMA_2027_PHOTOS
   }
 
   const shortName = academyConfig[academy].shortName
