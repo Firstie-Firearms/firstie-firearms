@@ -57,9 +57,12 @@ export function getAcademyClasses(academy: Academy): AcademyClassCollectionItem[
       // USNA's Class of 2027 is the featured exception — its class-library
       // card uses the real product photo instead of the generic placeholder
       // every other academy/year still uses.
+      const isUsma2027 = academy === "USMA" && year === "2027"
       const image = isFeaturedPreview
         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
-        : `/custom-glock-pistol-.jpg?height=900&width=1200&query=${imageQuery}`
+        : isUsma2027
+          ? "/images/usma-2027-full-gun.svg"
+          : `/custom-glock-pistol-.jpg?height=900&width=1200&query=${imageQuery}`
 
       return {
         academy,
@@ -73,7 +76,9 @@ export function getAcademyClasses(academy: Academy): AcademyClassCollectionItem[
         image,
         imageAlt: isFeaturedPreview
           ? "Commemorative USNA Class Pistol displayed in an open case with a Naval Academy plaque"
-          : `${shortName} ${label} commemorative GLOCK 19X V`,
+          : isUsma2027
+            ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+            : `${shortName} ${label} commemorative GLOCK 19X V`,
         href: `/${slug}/${year}`,
         status: isAvailable ? "available" : "coming-soon",
         statusLabel: isAvailable ? "AVAILABLE NOW" : getComingSoonLabel(academy, year),
