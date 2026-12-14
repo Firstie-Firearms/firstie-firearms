@@ -11,6 +11,11 @@ import { AcademyDisclaimer } from "@/components/academy-disclaimer"
 
 const GOLD = "#b8946a"
 const ALL_ACADEMIES: Academy[] = ["USNA", "USMA", "USAFA"]
+const SHORT_ACADEMY_NAMES: Record<Academy, string> = {
+  USNA: "Naval Academy",
+  USMA: "Military Academy",
+  USAFA: "Air Force Academy",
+}
 
 /**
  * Shared template rendered by every academy evergreen page
@@ -56,7 +61,7 @@ export function AcademyCollectionPage({ academy }: { academy: Academy }) {
         </div>
         <div className="container mx-auto px-4 py-12 md:py-20 relative z-10 max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: GOLD }}>
-            {academyName}
+            {SHORT_ACADEMY_NAMES[academy]}
           </p>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight text-balance mb-6" style={{ color: GOLD }}>
             {content.heroHeading}

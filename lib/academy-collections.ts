@@ -1,6 +1,13 @@
 import type { Academy } from "@/types"
 import { academyNames } from "@/types"
-import { ACADEMY_TO_SLUG, CLASS_YEARS, classYearLabel, getComingSoonLabel, isClassAvailable } from "@/lib/academies"
+import {
+  ACADEMY_TO_SLUG,
+  CLASS_YEARS,
+  classYearLabel,
+  getComingSoonLabel,
+  isClassAvailable,
+  isOrderableClass,
+} from "@/lib/academies"
 
 export type ClassCollectionStatus = "available" | "coming-soon"
 
@@ -40,36 +47,43 @@ export function getAcademyClasses(academy: Academy): AcademyClassCollectionItem[
     .sort((a, b) => Number(a) - Number(b))
     .map((year) => {
       const label = classYearLabel(year)
-      const isAvailable = isClassAvailable(academy, year)
-      // USNA's Class of 2027 is the featured exception shown in full color
-      // (see isPreviewImageGrayedOut) even though isClassAvailable is false
-      // for every academy/year today — its card link should read "View",
-      // not "Preview", to match that featured treatment.
+      const isOrderable = isOrderableClass(academy, year)
+      const isAvailable = isClassAvailable(academy, year) || isOrderable
       const isFeaturedPreview = academy === "USNA" && year === "2027"
-      const useViewLabel = isAvailable || isFeaturedPreview
+      const useViewLabel = isAvailable
       const imageQuery = encodeURIComponent(
         `custom engraved GLOCK 19X V pistol ${shortName} ${label} commemorative with presentation case`,
       )
       // USNA's Class of 2027 is the featured exception — its class-library
       // card uses the real product photo instead of the generic placeholder
       // every other academy/year still uses.
+      const isUsma2027 = academy === "USMA" && year === "2027"
+      const isUsafa2027 = academy === "USAFA" && year === "2027"
       const image = isFeaturedPreview
         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
-        : `/custom-glock-pistol-.jpg?height=900&width=1200&query=${imageQuery}`
+        : isUsma2027
+          ? "/images/usma-2027-full-gun.svg"
+          : isUsafa2027
+            ? "/images/usafa-2027-full-gun.svg"
+            : `/custom-glock-pistol-.jpg?height=900&width=1200&query=${imageQuery}`
 
       return {
         academy,
         classYear: year,
         title: `${shortName} ${label}`,
-        description: isAvailable
-          ? `The current commemorative edition for the ${academyName}, designed in collaboration with members of the ${label}.`
-          : isFeaturedPreview
-            ? "A fully customized GLOCK 19X V featuring Class of 2027 artwork, Naval heritage, Battleship Gray and Admiral Bronze finishes, and a custom two-level presentation case built specifically for the class."
+        description: isFeaturedPreview
+          ? "A fully customized GLOCK 19X V featuring Class of 2027 artwork, Naval heritage, Battleship Gray and Admiral Bronze finishes, and a custom two-level presentation case built specifically for the class."
+          : isAvailable
+            ? `The current commemorative edition for the ${academyName}, designed in collaboration with members of the ${label}.`
             : `A future commemorative edition for the ${academyName} ${label}, released once class-specific artwork is finalized.`,
         image,
         imageAlt: isFeaturedPreview
           ? "Commemorative USNA Class Pistol displayed in an open case with a Naval Academy plaque"
-          : `${shortName} ${label} commemorative GLOCK 19X V`,
+          : isUsma2027
+            ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+            : isUsafa2027
+              ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+              : `${shortName} ${label} commemorative GLOCK 19X V`,
         href: `/${slug}/${year}`,
         status: isAvailable ? "available" : "coming-soon",
         statusLabel: isAvailable ? "AVAILABLE NOW" : getComingSoonLabel(academy, year),

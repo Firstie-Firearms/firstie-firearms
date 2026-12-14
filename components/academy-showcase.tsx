@@ -6,7 +6,13 @@ import { CommerceOrderButton, StickyOrderButton } from "@/components/sticky-orde
 import { ProductPhotoCarousel, type ProductPhoto } from "@/components/product-photo-carousel"
 import { ExpandableImage } from "@/components/expandable-image"
 import { SiteBreadcrumb, type SiteBreadcrumbItem } from "@/components/site-breadcrumb"
-import { academyCollectionHref, getComingSoonLabel, isClassAvailable, isPreviewImageGrayedOut } from "@/lib/academies"
+import {
+  academyCollectionHref,
+  getComingSoonLabel,
+  isClassAvailable,
+  isOrderableClass,
+  isPreviewImageGrayedOut,
+} from "@/lib/academies"
 import { commerceProductKey, isCommerceProductConfigured } from "@/lib/commerce-products"
 import type { Academy } from "@/types"
 import { AcademyDisclaimer } from "@/components/academy-disclaimer"
@@ -97,6 +103,11 @@ const weaponFeatures = [
 const USNA_2027_PHOTO_ORDER = [36, 5, 34, 2, 9, 30, 35, 31, 37, 3, 23, 7, 8, 10, 38, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 4, 24, 25, 26, 27, 28, 29, 32, 33, 6, 1] as const
 const USNA_2027_HERO_VIDEO_SRC =
   "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Final%20Video-9qTfN1nqNy8bfKxmERpMf28uYld2Cw.mp4"
+// H.264/AAC in a QuickTime container — served as video/mp4 so Chrome and Firefox play it.
+const USMA_2027_HERO_VIDEO_SRC =
+  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D28FC9F6-0D58-47BC-9B96-1FD4994D14E2%20%281%29-STG9OiDjY3Jcl92AyBGj7lvm9CtKbT.mov"
+const USAFA_2027_HERO_VIDEO_SRC =
+  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D411C968-711D-483A-9077-8E72E4207EB7%20%281%29-QhroychTcwJwmX4Ax2HcBKqxqpIfqZ.mov"
 
 const USNA_2027_PHOTOS_BY_NUMBER: ProductPhoto[] = [
   { src: "/usna-2027/photo-01.jpg", alt: "USNA Class of 2027 GLOCK 19X V \u2014 engraved slide detail in vehicle interior" },
@@ -141,6 +152,16 @@ const USNA_2027_PHOTOS_BY_NUMBER: ProductPhoto[] = [
 
 const USNA_2027_PHOTOS = USNA_2027_PHOTO_ORDER.map((number) => USNA_2027_PHOTOS_BY_NUMBER[number - 1])
 
+  const USMA_2027_PHOTOS: ProductPhoto[] = Array.from({ length: 8 }, (_, index) => ({
+  src: `/images/usma-2027-gallery-${index + 1}.svg`,
+  alt: `USMA Class of 2027 custom GLOCK 19X V \u2014 photo ${index + 1} of 8`,
+  }))
+
+const USAFA_2027_PHOTOS: ProductPhoto[] = Array.from({ length: 10 }, (_, index) => ({
+  src: `/images/usafa-2027-gallery-${index + 1}.svg`,
+  alt: `USAFA Class of 2027 custom GLOCK 19X V \u2014 photo ${index + 1} of 10`,
+}))
+
 /**
  * Images embedded in the USNA Class of 2027 description copy, in the order
  * they appear on the page: the two full-pistol profiles, then the five slide
@@ -183,9 +204,89 @@ const USNA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
   },
 ]
 
+const USMA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
+  {
+    src: "/images/usma-2027-detail-left.svg",
+    alt: "USMA Class of 2027 custom GLOCK, left-facing view",
+  },
+  {
+    src: "/images/usma-2027-detail-right.svg",
+    alt: "USMA Class of 2027 custom GLOCK, right-facing view",
+  },
+  {
+    src: "/images/usma-2027-narrative-class.svg",
+    alt: "Class side of the USMA Class of 2027 slide engraved with President George Washington, the tar bucket shako, the class motto, an eagle holding crossed M14 rifles, and USMA",
+    caption: "Honoring the Class of 2027",
+  },
+  {
+    src: "/images/usma-2027-narrative-service.svg",
+    alt: "Service side of the USMA Class of 2027 slide engraved with an M1 Abrams tank, a prone infantryman, an M777 howitzer, an AH-64 Apache helicopter, and ARMY",
+    caption: "The Future Force",
+  },
+  {
+    src: "/images/usma-2027-narrative-academy.svg",
+    alt: "Top of the USMA Class of 2027 slide engraved with a cadet sword, the helmet and sword of Athena, a Class of 2027 banner, and MDCCCII",
+    caption: "A Tribute to the Academy",
+  },
+  {
+    src: "/images/usma-2027-narrative-corner-1.svg",
+    alt: "Side rail of the USMA Class of 2027 slide engraved with oak leaves, acorns, and the Academy motto Duty, Honor, Country",
+    caption: "The Academy Motto",
+  },
+  {
+    src: "/images/usma-2027-narrative-corner-2.svg",
+    alt: "Side rail of the USMA Class of 2027 slide engraved with olive leaves, olives, and the legacy pairing 77 / 27",
+    caption: "The Legacy Class",
+  },
+]
+
+const USAFA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
+  {
+    src: "/images/usafa-2027-detail-left.svg",
+    alt: "USAFA Class of 2027 custom GLOCK, left-facing view",
+  },
+  {
+    src: "/images/usafa-2027-detail-right.svg",
+    alt: "USAFA Class of 2027 custom GLOCK, right-facing view",
+  },
+  {
+    src: "/images/usafa-2027-narrative-class.svg",
+    alt: "Class side of the USAFA Class of 2027 slide engraved with a shark mouth, the class motto Omnia Meruntur Nihil Datur, a P-40 Warhawk, the Chapel and Rampart Range, and SCOURGE",
+    caption: "Honoring the Class of 2027",
+  },
+  {
+    src: "/images/usafa-2027-narrative-service.svg",
+    alt: "Service side of the USAFA Class of 2027 slide engraved with USAFA, a Minuteman ICBM, a satellite, an F-22 Raptor, and a KC-135 refueling",
+    caption: "The Future Force",
+  },
+  {
+    src: "/images/usafa-2027-narrative-academy.svg",
+    alt: "Top of the USAFA Class of 2027 slide engraved with a cadet saber, lightning bolts, the Prop and Wings, Polaris, and a Class of 2027 banner",
+    caption: "A Tribute to the Academy",
+  },
+  {
+    src: "/images/usafa-2027-narrative-side-1.svg",
+    alt: "Side rail of the USAFA Class of 2027 slide engraved with cloud insignia and Fast. Neat. Average.",
+    caption: "Fast. Neat. Average.",
+  },
+  {
+    src: "/images/usafa-2027-narrative-side-2.svg",
+    alt: "Side rail of the USAFA Class of 2027 slide engraved with cloud insignia and the legacy pairing 27 / 77",
+    caption: "The Legacy Class",
+  },
+]
+
 function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
   if (academy === "USNA" && classYear === "Class of 2027") {
     return USNA_2027_PHOTOS
+  }
+
+  if (academy === "USMA" && classYear === "Class of 2027") {
+  return USMA_2027_PHOTOS
+  }
+
+  if (academy === "USAFA" && classYear === "Class of 2027") {
+    return USAFA_2027_PHOTOS
   }
 
   const shortName = academyConfig[academy].shortName
@@ -245,7 +346,8 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
   const productPhotos = getProductPhotos(academy, classYear)
   // Reunions pages (pageTitle set) represent the Class of 2030 — always
   // "coming soon" today, same as every other not-yet-released class/academy.
-  const available = !pageTitle && isClassAvailable(academy, classYear)
+  const isOrderable2027 = !pageTitle && isOrderableClass(academy, classYear)
+  const available = !pageTitle && (isClassAvailable(academy, classYear) || isOrderable2027)
   const comingSoonLabel = getComingSoonLabel(academy, classYear)
   // Reunions pages (pageTitle set) always follow the standard grayed-out
   // treatment; product pages defer to the shared exception (USNA Class of
@@ -258,6 +360,15 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
   // by every other academy/year. This is the same photo used for the USNA
   // collection-page hero and class-library card.
   const isUsna2027Hero = !pageTitle && academy === "USNA" && classYear === "Class of 2027"
+  const isUsma2027Hero = !pageTitle && academy === "USMA" && classYear === "Class of 2027"
+  const isUsafa2027Hero = !pageTitle && academy === "USAFA" && classYear === "Class of 2027"
+  const heroVideoSrc = isUsna2027Hero
+    ? USNA_2027_HERO_VIDEO_SRC
+    : isUsma2027Hero
+      ? USMA_2027_HERO_VIDEO_SRC
+      : isUsafa2027Hero
+        ? USAFA_2027_HERO_VIDEO_SRC
+        : null
   const heroImageSrc = isUsna2027Hero
     ? "/usna-2027/usna-collection-hero-pistol.jpg"
     : `/custom-glock-pistol-.jpg?height=800&width=1600&query=custom glock pistol ${academy} military academy on tactical background`
@@ -303,7 +414,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
               </span>
             </div>
 
-            {isUsna2027Hero && (
+            {isOrderable2027 && (
               <div className="pt-1">
                 <h2 className="whitespace-pre-line text-lg font-semibold leading-[1.15]" style={{ color: config.gold }}>
                   {"Commemorative GLOCK\n19X V"}
@@ -322,7 +433,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             )}
-            {!pageTitle && !isUsna2027Hero && (
+            {!pageTitle && !isOrderable2027 && (
               <div className="pt-1">
                 <ReleaseNotificationRibbonButton
                   className="flex w-full items-center justify-center rounded-sm border px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest transition-all hover:opacity-80 active:scale-[0.98]"
@@ -358,7 +469,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 {pageTitle ?? classYear.replace(/\D/g, "")}
               </span>
             </div>
-            {isUsna2027Hero && (
+            {isOrderable2027 && (
               <div className="pt-1 text-center">
                 <h2 className="whitespace-pre-line text-lg font-semibold leading-[1.15]" style={{ color: config.gold }}>
                   {"Commemorative GLOCK\n19X V"}
@@ -377,7 +488,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
               </div>
             )}
-            {!pageTitle && !isUsna2027Hero && (
+            {!pageTitle && !isOrderable2027 && (
               <div className="pt-1">
                 <ReleaseNotificationRibbonButton
                   className="mx-auto flex w-full max-w-xs items-center justify-center rounded-sm border px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest transition-all hover:opacity-80 active:scale-[0.98]"
@@ -392,8 +503,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
           {/* Hero Section */}
           <section className="relative h-[32vh] md:h-[62vh] lg:h-full overflow-hidden bg-background">
             {h1 && <h1 className="sr-only">{h1}</h1>}
-            {isUsna2027Hero ? (
+            {heroVideoSrc ? (
               <video
+                key={heroVideoSrc}
                 autoPlay
                 muted
                 loop
@@ -403,7 +515,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover object-center"
               >
-                <source src={USNA_2027_HERO_VIDEO_SRC} type="video/mp4" />
+                <source src={heroVideoSrc} type="video/mp4" />
               </video>
             ) : (
               <img
@@ -432,19 +544,16 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
         </main>
       </div>
 
-      {/* Delivery Batch Banner — full viewport width, outside sidebar layout.
-          Only USNA's Class of 2027 is close enough to release to show
-          delivery batches; USMA/USAFA's Class of 2027 (and every other
-          not-yet-available class) shows the standard "Sign Up for Release
-          Update" ribbon instead. */}
-      {academy === "USNA" && classYear === "Class of 2027" ? (
+  {/* Delivery Batch Banner — full viewport width, outside sidebar layout.
+  Shown for every academy's Class of 2027; other classes show a plain ribbon. */}
+  {classYear === "Class of 2027" ? (
         <div className="w-full border-y border-white/10" style={{ backgroundColor: config.color }}>
           <div className="flex flex-col items-center justify-center gap-2 px-4 py-3 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2 sm:px-8 sm:py-2.5">
             <p className="w-full text-center font-sans text-sm font-bold sm:w-auto" style={{ color: config.gold }}>
               Graduation and Commissioning Delivery Batch
             </p>
             <div className="flex items-baseline gap-2 whitespace-nowrap">
-              <span className="text-[10px] font-sans uppercase tracking-wider text-white/50">Order Deadline</span>
+              <span className="text-[10px] font-sans uppercase tracking-wider text-white/50">Batch Deadline</span>
               <span className="font-sans text-xs font-semibold text-white">April 1, 2027</span>
             </div>
             <div className="flex items-baseline gap-2 whitespace-nowrap">
@@ -611,7 +720,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </ul>
               </div>
 
-              {academy === "USNA" && classYear === "Class of 2027" && (
+              {isOrderable2027 && (
                 /* Purchase Restrictions */
                 <div className="space-y-2 pt-4 border-t border-border">
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Purchase Restrictions</h3>
@@ -675,7 +784,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The left side of the slide is dedicated to the Class of 2027 and incorporates the elements of the class crest. Atlas stands at the muzzle, carrying the world on his shoulders while looking toward the future. Flowing behind him is the class motto, \u201CDe Profundis Ad Caelos Vincimus\u201D (\u201CFrom the Depths to the Skies, We Conquer\u201D), framed within a ribbon. A historic age-of-sail warship pays tribute to the Navy's rich heritage, while Zeus and Poseidon symbolize strength, leadership, and mastery of sea and sky. The design concludes with the proud inscription USNA framing the rear."}
+                    {"The left side of the slide is dedicated to the Class of 2027 and incorporates the elements of the class crest. "}
+                    <strong className="font-semibold text-foreground">{"Atlas"}</strong>
+                    {" stands at the muzzle, carrying the world on his shoulders while looking toward the future. Flowing behind him is the class motto, "}
+                    <strong className="font-semibold text-foreground">{"\u201CDe Profundis Ad Caelos Vincimus\u201D"}</strong>
+                    {" (\u201CFrom the Depths to the Skies, We Conquer\u201D), framed within a ribbon. A historic "}
+                    <strong className="font-semibold text-foreground">{"age-of-sail warship"}</strong>
+                    {" pays tribute to the Navy's rich heritage, while "}
+                    <strong className="font-semibold text-foreground">{"Zeus and Poseidon"}</strong>
+                    {" symbolize strength, leadership, and mastery of sea and sky. The design concludes with the proud inscription "}
+                    <strong className="font-semibold text-foreground">{"USNA"}</strong>
+                    {" framing the rear."}
                   </p>
                 </div>
 
@@ -688,7 +807,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Fleet"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The right side of the slide honors the warfare communities that many members of the Class of 2027 will enter upon graduation. A United States Marine leads from the front, representing the Corps' warrior ethos. Behind him are symbols of the Navy's modern fighting force: an Arleigh Burke-class destroyer for the Surface Navy, a Virginia-class fast attack submarine for the Submarine Force, and an F-35 Lightning II representing Naval Aviation."}
+                    {"The right side of the slide honors the warfare communities that many members of the Class of 2027 will enter upon graduation. A "}
+                    <strong className="font-semibold text-foreground">{"United States Marine"}</strong>
+                    {" leads from the front, representing the Corps' warrior ethos. Depicted is "}
+  {"Lieutenant Colonel William G. Leftwich, Jr."}
+  {", United States Naval Academy Class of 1953, a Navy Cross recipient who was killed in action in Vietnam while personally leading the emergency extraction of one of his reconnaissance teams. Behind him are symbols of the Navy's modern fighting force: an "}
+                    <strong className="font-semibold text-foreground">{"Arleigh Burke-class destroyer"}</strong>
+                    {" for the Surface Navy, a "}
+                    <strong className="font-semibold text-foreground">{"Virginia-class fast attack submarine"}</strong>
+                    {" for the Submarine Force, and an "}
+                    <strong className="font-semibold text-foreground">{"F-35 Lightning II"}</strong>
+                    {" representing Naval Aviation."}
                   </p>
                 </div>
 
@@ -701,7 +830,15 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The top of the slide celebrates the United States Naval Academy and the institution that shaped the Class of 2027 into future naval leaders. A trident symbolizes sea power, maritime leadership, and the Academy\u2019s enduring mission to prepare officers for service at sea. Incorporated directly from the Class of 2027 crest are the dove of peace and Polaris, the North Star. The dove represents the commitment to pursue peace through strength, while Polaris has long guided mariners across the world\u2019s oceans, symbolizing steadfast leadership, purpose, and an unwavering moral compass. Together, these elements unite the identity of the Class of 2027 with the Academy that forged it, reflecting the values, character, and sense of duty that will guide its graduates throughout their careers. Completing the design, a banner proudly bearing CLASS OF 2027 commemorates the class\u2019s transition from midshipmen to commissioned officers and marks the beginning of a lifetime of service to the nation."}
+                    {"The top of the slide celebrates the United States Naval Academy and the institution that shaped the Class of 2027 into future naval leaders. A "}
+                    <strong className="font-semibold text-foreground">{"trident"}</strong>
+                    {" symbolizes sea power, maritime leadership, and the Academy\u2019s enduring mission to prepare officers for service at sea. Incorporated directly from the Class of 2027 crest are the "}
+                    <strong className="font-semibold text-foreground">{"dove of peace"}</strong>
+                    {" and "}
+                    <strong className="font-semibold text-foreground">{"Polaris, the North Star"}</strong>
+                    {". The dove represents the commitment to pursue peace through strength, while Polaris has long guided mariners across the world\u2019s oceans, symbolizing steadfast leadership, purpose, and an unwavering moral compass. Together, these elements unite the identity of the Class of 2027 with the Academy that forged it, reflecting the values, character, and sense of duty that will guide its graduates throughout their careers. Completing the design, a banner proudly bearing "}
+                    <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
+                    {" commemorates the class\u2019s transition from midshipmen to commissioned officers and marks the beginning of a lifetime of service to the nation."}
                   </p>
                 </div>
 
@@ -714,16 +851,28 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Link in the Chain"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"Running between both sides of the slide is an engraved chain inspired by the Fifth Law of the Navy:"}
+                    {"Running between both sides of the slide is an "}
+                    <strong className="font-semibold text-foreground">{"engraved chain and anchor"}</strong>
+                    {" inspired by the "}
+                    {"Fifth Law of the Navy"}
+                    {":"}
                   </p>
                   <blockquote className="border-l-2 pl-4 italic text-sm md:text-base text-muted-foreground leading-relaxed font-serif" style={{ borderColor: config.gold }}>
                     {"\u201COn the strength of one link in the cable, dependeth the might of the chain. Who knows when thou mayest be tested? So live that thou bearest the strain.\u201D"}
                   </blockquote>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The chain connects the classes of 1977 and 2027, honoring the Naval Academy tradition of linking generations of graduates and reminding every officer that they are part of something larger than themselves."}
+                    {"The chain connects the classes of "}
+  <strong className="font-semibold text-foreground">{"1977 and 2027"}</strong>
+  {", honoring the Naval Academy tradition of linking generations of graduates and reminding every officer that they are part of something larger than themselves."}
                   </p>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"Along the left edge of the slide is the immortal command \u201CDON'T GIVE UP THE SHIP,\u201D spoken by Captain James Lawrence in 1813 and carried forward through generations of naval officers. Today, those words remain a defining symbol of perseverance and duty, displayed prominently in Memorial Hall at the Naval Academy."}
+                    {"Along the left edge of the slide is the immortal command "}
+                    <strong className="font-semibold text-foreground">{"\u201CDON'T GIVE UP THE SHIP,\u201D"}</strong>
+                    {" spoken by "}
+                    {"Captain James Lawrence"}
+                    {" in 1813 and carried forward through generations of naval officers. Today, those words remain a defining symbol of perseverance and duty, displayed prominently in "}
+                    {"Memorial Hall"}
+                    {" at the Naval Academy."}
                   </p>
                 </div>
 
@@ -754,6 +903,330 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Whether purchased for a graduating midshipman, proud parent, family member, sponsor, or mentor, the USNA Class of 2027\u2019s Custom GLOCK 19X V stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation."}
+                  </p>
+                </div>
+
+                <p className="text-center text-base md:text-lg font-bold text-balance" style={{ color: config.gold }}>
+                  {"Commemorate the Journey. Honor the Accomplishment. Establish the Legacy."}
+                </p>
+              </div>
+            </section>
+          ) : academy === "USAFA" && classYear === "Class of 2027" ? (
+            <section className="container mx-auto px-4 py-8 md:py-16 border-t border-border">
+              <div className="max-w-4xl mx-auto mb-6 md:mb-8 flex items-center justify-center">
+                <ExpandableImage
+                  images={USAFA_2027_DESCRIPTION_IMAGES}
+                  index={0}
+                  accentColor={config.gold}
+                  className="w-1/2 min-w-0"
+                />
+                <ExpandableImage
+                  images={USAFA_2027_DESCRIPTION_IMAGES}
+                  index={1}
+                  accentColor={config.gold}
+                  className="w-1/2 min-w-0"
+                />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 md:mb-4" style={{ color: config.gold }}>
+                {"USAFA Class of 2027\u2019s Custom GLOCK"}
+              </h2>
+              <p className="text-center text-sm md:text-base font-bold mb-8 md:mb-12 text-balance" style={{ color: config.gold }}>
+                {"A Legacy Forged in Steel. A Tribute to Service. A Gift Worthy of an Air Force Academy Graduate."}
+              </p>
+
+              <div className="max-w-4xl mx-auto space-y-8">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"The United States Air Force Academy Class of 2027\u2019s Custom GLOCK is more than a firearm\u2014it is a commemorative heirloom created to honor one of life\u2019s greatest achievements: earning a commission as an officer in the United States Air Force or Space Force."}
+                </p>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"Every pistol begins as a GLOCK and is transformed through an extensive deep-laser engraving process that captures the history, traditions, character, and future of the Air Force Academy and the Class of 2027. The slide is precision-engraved, polished to highlight every detail, and protected with a durable Cerakote coating designed to preserve the artwork for generations."}
+                </p>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={2}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the muzzle is the iconic "}
+                    <strong className="font-semibold text-foreground">{"shark mouth"}</strong>
+                    {"\u2014made famous on the "}
+                    <strong className="font-semibold text-foreground">{"P-40 Warhawk"}</strong>
+                    {", the aircraft flown by their Class Exemplar, "}
+                    <strong className="font-semibold text-foreground">{"Lieutenant Colonel William E. Dyess"}</strong>
+                    {". It embodies the tenacity, ferocity, and aggressive posture the class carries into service. Flowing next is the class motto in a ribbon: "}
+                    <strong className="font-semibold text-foreground">{"OMNIA MERUNTUR NIHIL DATUR"}</strong>
+                    {" (\u201CAll Earned, Nothing Given\u201D). Centered on the slide is the P-40 itself, the aircraft of Lieutenant Colonel William E. Dyess."}
+                  </p>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Behind the aircraft rises art inspired by the "}
+                    <strong className="font-semibold text-foreground">{"Chapel"}</strong>
+                    {", set against the Colorado mountains with the sun setting over the "}
+                    <strong className="font-semibold text-foreground">{"Rampart Range"}</strong>
+                    {"\u2014the landscape that shaped these cadets. Completing the design at the aft of the slide is the name "}
+                    <strong className="font-semibold text-foreground">{"SCOURGE"}</strong>
+                    {"."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Scourge \u2014 The Class Exemplar"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Lieutenant Colonel William E. Dyess stands at the heart of this pistol because he stands at the heart of the Class of 2027. As commander of the 21st Pursuit Squadron in the Philippines, Dyess flew his P-40 Warhawk with relentless aggression against overwhelming odds, earning the nickname \u201COne Man Scourge of the Japanese.\u201D When ordered to evacuate before the fall of Bataan, he refused, choosing to remain with his men. He endured the Bataan Death March, survived brutal captivity, and helped lead one of the largest successful POW escapes of the Pacific War. He returned to flying only to die at age 27 while deliberately steering a crippled aircraft away from civilians."}
+                  </p>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Dyess embodies Integrity First, Service Before Self, and Excellence in All We Do. He is placed at the center of the slide as the living standard the Class of 2027 chose to emulate\u2014proof that one determined officer can bear the strain and still inspire generations."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={3}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Force"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The opposite side of the slide honors the domains and communities into which the Class of 2027 will commission. From the rear forward: "}
+                    <strong className="font-semibold text-foreground">{"USAFA"}</strong>
+                    {" stacked in matching style; a "}
+                    <strong className="font-semibold text-foreground">{"Minuteman intercontinental ballistic missile"}</strong>
+                    {" representing the nuclear triad and strategic deterrence; a "}
+                    <strong className="font-semibold text-foreground">{"satellite"}</strong>
+                    {" symbolizing the space and orbital missions of both the Air Force and Space Force; an "}
+                    <strong className="font-semibold text-foreground">{"F-22 Raptor"}</strong>
+                    {"; and a "}
+                    <strong className="font-semibold text-foreground">{"KC-135"}</strong>
+                    {" conducting aerial refueling\u2014depicting the continuous support Air Force Academy graduates provide one another across every mission and every theater."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={4}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The top of the slide celebrates the United States Air Force Academy and the institution that forged the Class of 2027. A "}
+                    <strong className="font-semibold text-foreground">{"U.S. Air Force Cadet Saber"}</strong>
+                    {" runs the length of the slide, framed by "}
+                    <strong className="font-semibold text-foreground">{"lightning bolts"}</strong>
+                    {". Over the hilt rests the "}
+                    <strong className="font-semibold text-foreground">{"Prop and Wings"}</strong>
+                    {"\u2014the insignia earned at Recognition that marks a cadet\u2019s full acceptance into the Cadet Wing and ties every graduate to the aviation heritage of the Army Air Service and Army Air Corps. "}
+                    <strong className="font-semibold text-foreground">{"Polaris"}</strong>
+                    {", the North Star, appears as it does on the class crest, offering constant counsel and moral guidance to cadets and to the officers they will become. A banner bearing "}
+                    <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
+                    {" bridges the design and marks the transition from cadet to commissioned officer."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={6}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Along the side rails appear the distinctive "}
+                    <strong className="font-semibold text-foreground">{"cloud insignia"}</strong>
+                    {" worn on cadet shoulder boards. One side carries the legacy pairing "}
+                    <strong className="font-semibold text-foreground">{"27 / 77"}</strong>
+                    {", binding the Class of 2027 to its legacy class of 1977 and affirming the Academy tradition that each class is a link in a continuous chain of service. The opposite rail bears the enduring Academy identifier "}
+                    <strong className="font-semibold text-foreground">{"Fast. Neat. Average."}</strong>
+                    {"\u2014the first half of the classic response \u201CFriendly. Good. Good.\u201D Born from the old Cadet Food Acceptability Report and carried forward as a quiet recognition signal among graduates, the phrase has been used for decades as a discreet way for Academy graduates to identify one another, including in the most demanding circumstances."}
+                  </p>
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={5}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Custom Finishes and Upgrades"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The frame and complementary components receive a distinctive finish package selected to honor Air Force and Space Force heritage while remaining fully functional. Performance upgrades are finished to match the commemorative theme so that the pistol is both a presentation piece and a battle-ready sidearm."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Presentation Worthy of the Occasion"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Each USAFA Class of 2027 Custom GLOCK is housed in a purpose-built presentation case. The interior features Academy-inspired elements, dense closed-cell foam that securely holds the pistol and magazines, and a lower compartment for additional magazines and personal keepsakes. The case is built to protect a firearm that is meant to be carried, trained with, and passed down\u2014not merely displayed."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Whether purchased for a graduating cadet, a proud parent, a family member, a sponsor, or a mentor, the USAFA Class of 2027\u2019s Custom GLOCK stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation in air, space, and cyberspace."}
+                  </p>
+                </div>
+
+                <p className="text-center text-base md:text-lg font-bold text-balance" style={{ color: config.gold }}>
+                  {"Commemorate the Journey. Honor the Accomplishment. Establish the Legacy."}
+                </p>
+              </div>
+            </section>
+          ) : academy === "USMA" && classYear === "Class of 2027" ? (
+            <section className="container mx-auto px-4 py-8 md:py-16 border-t border-border">
+              <div className="max-w-4xl mx-auto mb-6 md:mb-8 flex items-center justify-center">
+                <ExpandableImage
+                  images={USMA_2027_DESCRIPTION_IMAGES}
+                  index={0}
+                  accentColor={config.gold}
+                  className="w-1/2 min-w-0"
+                />
+                <ExpandableImage
+                  images={USMA_2027_DESCRIPTION_IMAGES}
+                  index={1}
+                  accentColor={config.gold}
+                  className="w-1/2 min-w-0"
+                />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 md:mb-4" style={{ color: config.gold }}>
+                {"USMA Class of 2027\u2019s Custom GLOCK"}
+              </h2>
+              <p className="text-center text-sm md:text-base font-bold mb-8 md:mb-12 text-balance" style={{ color: config.gold }}>
+                {"A Legacy Forged in Steel. A Tribute to Service. A Gift Worthy of a West Point Graduate."}
+              </p>
+
+              <div className="max-w-4xl mx-auto space-y-8">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"The United States Military Academy Class of 2027\u2019s Custom GLOCK is more than a firearm\u2014it is a commemorative heirloom created to honor one of life\u2019s greatest achievements: earning a commission as an officer in the United States Army."}
+                </p>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                  {"Every pistol begins as a GLOCK and is transformed through an extensive deep-laser engraving process that captures the history, traditions, character, and fighting spirit of West Point and the Class of 2027. The slide is precision-engraved, polished to highlight every detail, and protected with a durable Cerakote coating designed to preserve the artwork for generations."}
+                </p>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={2}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the forward portion stands "}
+                    <strong className="font-semibold text-foreground">{"President George Washington"}</strong>
+                    {", representing both the Washington Monument that overlooks the Plain at West Point and the original commander of the Continental Army\u2014the foundational leader of the force these cadets will one day lead. Next appears the iconic West Point "}
+                    <strong className="font-semibold text-foreground">{"tar bucket"}</strong>
+                    {", the distinctive parade shako worn by cadets with its black plume. This tall, formal headdress has long symbolized the discipline, precision, and timeless traditions of the Corps of Cadets on parade."}
+                  </p>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Flowing next is the class motto: "}
+                    <strong className="font-semibold text-foreground">{"Earned, Not Given"}</strong>
+                    {". Unique to this class crest are the "}
+                    <strong className="font-semibold text-foreground">{"crossed M14 rifles"}</strong>
+                    {" held in the talons of the "}
+                    <strong className="font-semibold text-foreground">{"eagle"}</strong>
+                    {". The bald eagle has long stood as a national symbol of strength, vigilance, and freedom; at West Point it also represents the Academy\u2019s enduring commitment to the defense of the nation. The crossed rifles evoke the Infantry\u2014the Queen of Battle\u2014and the aggressive, close-combat spirit that defines the Class of 2027. Completing the design at the aft of the slide is "}
+                    <strong className="font-semibold text-foreground">{"USMA"}</strong>
+                    {"."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={3}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Force"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The opposite side of the slide honors the combined-arms power of the modern Army that the Class of 2027 will lead. Toward the muzzle is an "}
+                    <strong className="font-semibold text-foreground">{"M1 Abrams main battle tank"}</strong>
+                    {" firing its cannon. Next appears an "}
+                    <strong className="font-semibold text-foreground">{"infantryman"}</strong>
+                    {" in the prone position, facing forward and ready to engage. Further aft is the barrel of an "}
+                    <strong className="font-semibold text-foreground">{"M777 howitzer"}</strong>
+                    {", followed by an "}
+                    <strong className="font-semibold text-foreground">{"AH-64 Apache attack helicopter"}</strong>
+                    {" armed with Hellfire missiles, poised to strike. Completing the design at the rear is the word "}
+                    <strong className="font-semibold text-foreground">{"ARMY"}</strong>
+                    {"."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={4}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The top of the slide celebrates the United States Military Academy and the institution that forged the Class of 2027. A "}
+                    <strong className="font-semibold text-foreground">{"cadet sword"}</strong>
+                    {" runs the length of the slide. From rear to forward appears the "}
+                    <strong className="font-semibold text-foreground">{"helmet and sword of Athena"}</strong>
+                    {"\u2014the Greek goddess of wisdom and just warfare whose helmet has been a primary institutional symbol of West Point for well over a century, representing the fusion of intellectual excellence and martial skill. A banner bearing "}
+                    <strong className="font-semibold text-foreground">{"CLASS OF 2027"}</strong>
+                    {" is incorporated into the design. Tucked with the sword is "}
+                    <strong className="font-semibold text-foreground">{"MDCCCII"}</strong>
+                    {", the Roman numerals for 1802, the year of West Point\u2019s founding."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={6}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Along one side rail appear "}
+                    <strong className="font-semibold text-foreground">{"olive leaves and olives"}</strong>
+                    {"\u2014traditional symbols of peace held in the talons of the eagle on both the Academy coat of arms and class crests. Here they frame the legacy pairing of "}
+                    <strong className="font-semibold text-foreground">{"77 / 27"}</strong>
+                    {", binding the Class of 2027 to its legacy class of 1977 and affirming the unbroken continuity of the Long Gray Line. On the opposite rail are "}
+                    <strong className="font-semibold text-foreground">{"oak leaves and acorns"}</strong>
+                    {", classical symbols of strength, endurance, and resilience. Alongside them runs the enduring Academy motto "}
+                    <strong className="font-semibold text-foreground">{"Duty, Honor, Country"}</strong>
+                    {"\u2014the three words that have defined West Point\u2019s purpose and character since the coat of arms was formally adopted in 1898."}
+                  </p>
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={5}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Custom Finishes and Upgrades"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"The frame and complementary components receive a distinctive finish package selected to honor Army heritage while remaining fully functional. Performance upgrades are finished to match the commemorative theme so that the pistol is both a presentation piece and a battle-ready sidearm."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Presentation Worthy of the Occasion"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Each USMA Class of 2027 Custom GLOCK is housed in a purpose-built presentation case. The interior features Academy-inspired elements, dense closed-cell foam that securely holds the pistol and magazines, and a lower compartment for additional magazines and personal keepsakes. The case is built to protect a firearm that is meant to be carried, trained with, and passed down\u2014not merely displayed."}
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
+                    {"Whether purchased for a graduating cadet, a proud parent, a family member, a sponsor, or a mentor, the USMA Class of 2027\u2019s Custom GLOCK stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation."}
                   </p>
                 </div>
 
@@ -923,7 +1396,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
             </ul>
           </div>
 
-          {academy === "USNA" && classYear === "Class of 2027" && (
+          {isOrderable2027 && (
             /* Purchase Restrictions */
             <div className="space-y-2 pt-4 border-t border-border">
               <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Purchase Restrictions</h3>

@@ -71,9 +71,17 @@ export function isClassAvailable(_academy: Academy, _year: string) {
  * follows isClassAvailable as before.
  */
 export function isPreviewImageGrayedOut(academy: Academy, year: string) {
-  const digits = year.replace(/\D/g, "")
-  if (academy === "USNA" && digits === "2027") return false
+  if (isOrderableClass(academy, year)) return false
   return !isClassAvailable(academy, year)
+}
+
+/**
+ * Whether a class has a live, orderable product page (Order Now button,
+ * price, "AVAILABLE NOW" tag). The Class of 2027 is orderable for every
+ * academy; later classes remain coming-soon.
+ */
+export function isOrderableClass(_academy: Academy, year: string) {
+  return year.replace(/\D/g, "") === "2027"
 }
 
 /**
@@ -98,11 +106,10 @@ function getComingSoonMonth(academy: Academy, yearNum: number) {
  */
 export function getComingSoonLabel(academy: Academy, year: string) {
   const yearNum = Number.parseInt(year.replace(/\D/g, ""), 10)
-  // USNA's Class of 2027 is the current commemorative edition and its gold
-  // status box reads "AVAILABLE NOW" everywhere its preview appears
-  // (homepage cards, collection cards, and the product/collection hero),
-  // even though the shared order flow still treats it as coming soon.
-  if (academy === "USNA" && yearNum === 2027) return "AVAILABLE NOW"
+  // Every academy's Class of 2027 is the current commemorative edition and
+  // its gold status box reads "AVAILABLE NOW" everywhere its preview appears
+  // (homepage cards, collection cards, and the product/collection hero).
+  if (isOrderableClass(academy, year)) return "AVAILABLE NOW"
   const labelYear = String((yearNum - 1) % 100).padStart(2, "0")
   const prefix = yearNum >= 2028 ? "RELEASE DATE" : "COMING SOON"
   return `${prefix} - ${getComingSoonMonth(academy, yearNum)} '${labelYear}`

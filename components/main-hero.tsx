@@ -8,27 +8,26 @@ import {
   CURRENT_AVAILABLE_YEAR,
   academyCollectionHref,
   getComingSoonLabel,
-  isClassAvailable,
   isPreviewImageGrayedOut,
 } from "@/lib/academies"
 
 const academyData = {
   USNA: {
-    name: "United States Naval Academy",
+    name: "Naval Academy",
     shortName: "USNA",
     tagline: "Duty, Honor, Loyalty",
     borderColor: "#002147",
     goldColor: "#b99a6a",
   },
   USMA: {
-    name: "United States Military Academy",
+    name: "Military Academy",
     shortName: "USMA",
     tagline: "Duty, Honor, Country",
     borderColor: "#b99a6a",
     goldColor: "#b99a6a",
   },
   USAFA: {
-    name: "United States Air Force Academy",
+    name: "Air Force Academy",
     shortName: "USAFA",
     tagline: "Integrity, Service, Excellence",
     borderColor: "#6b7280",
@@ -65,7 +64,6 @@ export function MainHero() {
       <section className="container mx-auto px-4 py-8 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
           {(Object.keys(academyData) as Academy[]).map((academy, index) => {
-            const available = isClassAvailable(academy, CURRENT_AVAILABLE_YEAR)
             const grayedOut = isPreviewImageGrayedOut(academy, CURRENT_AVAILABLE_YEAR)
 
             return (
@@ -91,15 +89,23 @@ export function MainHero() {
                     src={
                       academy === "USNA"
                         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
-                        : `/custom-glock-pistol-.jpg?height=800&width=600&query=custom glock pistol ${academy} military academy themed on tactical background`
+                        : academy === "USMA"
+                          ? "/images/usma-2027-full-gun.svg"
+                          : academy === "USAFA"
+                            ? "/images/usafa-2027-full-gun.svg"
+                            : `/custom-glock-pistol-.jpg?height=800&width=600&query=custom glock pistol ${academy} military academy themed on tactical background`
                     }
                     alt={
                       academy === "USNA"
                         ? "Commemorative USNA Class Pistol displayed in an open case with a Naval Academy plaque"
-                        : `${academy} Custom GLOCK`
+                        : academy === "USMA"
+                          ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+                          : academy === "USAFA"
+                            ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+                            : `${academy} Custom GLOCK`
                     }
                     className="w-full h-full object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
-                    style={academy !== "USNA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
+                    style={academy === "USAFA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
                   />
 
                   <div className="absolute bottom-0 left-0 right-0 z-20 flex items-start justify-between gap-3 p-4 md:gap-4 md:p-6">
@@ -116,17 +122,17 @@ export function MainHero() {
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
-                          backgroundColor: academy === "USNA" ? "rgba(0, 0, 0, 0.72)" : undefined,
+                          backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
-                        {available ? "AVAILABLE NOW" : getComingSoonLabel(academy, CURRENT_AVAILABLE_YEAR)}
+                        {getComingSoonLabel(academy, CURRENT_AVAILABLE_YEAR)}
                       </div>
                       <div
                         className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
-                          backgroundColor: academy === "USNA" ? "rgba(0, 0, 0, 0.72)" : undefined,
+                          backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
                         {"LIMITED EDITION"}
@@ -163,7 +169,7 @@ export function MainHero() {
             {"At Firstie Firearms, our mission is to honor the service and sacrifice of military academy graduates by creating custom firearms that reflect their commitment to duty, honor, and country. We believe that those who have dedicated their lives to defending our nation deserve firearms crafted with the same precision, integrity, and excellence they demonstrated throughout their careers. Each limited-edition piece connects its owner to a brotherhood and sisterhood that spans generations—linking past, present, and future defenders of freedom."}
           </p>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-serif">
-            {"We are committed to preserving the traditions and values of the United States Military Academy, United States Naval Academy, and United States Air Force Academy through our work. Through class-year-specific designs, we ensure that every firearm remains exclusive and meaningful. Firstie Firearms is more than a company\u2014it is a tribute to the Long Gray Line, the Fleet, and the Wild Blue Yonder."}
+            {"We are committed to preserving the traditions and values of the Military Academy, Naval Academy, and Air Force Academy through our work. Through class-year-specific designs, we ensure that every firearm remains exclusive and meaningful. Firstie Firearms is more than a company\u2014it is a tribute to the Long Gray Line, the Fleet, and the Wild Blue Yonder."}
           </p>
         </div>
       </section>
