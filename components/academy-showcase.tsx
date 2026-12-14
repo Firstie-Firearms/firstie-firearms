@@ -107,7 +107,7 @@ const USNA_2027_HERO_VIDEO_SRC =
 const USMA_2027_HERO_VIDEO_SRC =
   "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D28FC9F6-0D58-47BC-9B96-1FD4994D14E2%20%281%29-STG9OiDjY3Jcl92AyBGj7lvm9CtKbT.mov"
 const USAFA_2027_HERO_VIDEO_SRC =
-  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D411C968-711D-483A-9077-8E72E4207EB7-2m2NU3ILfi312zmBUN5iM0nmzyMonz.MOV"
+  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D411C968-711D-483A-9077-8E72E4207EB7%20%281%29-QhroychTcwJwmX4Ax2HcBKqxqpIfqZ.mov"
 
 const USNA_2027_PHOTOS_BY_NUMBER: ProductPhoto[] = [
   { src: "/usna-2027/photo-01.jpg", alt: "USNA Class of 2027 GLOCK 19X V \u2014 engraved slide detail in vehicle interior" },
