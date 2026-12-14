@@ -39,9 +39,9 @@ export interface AcademyPageContent {
 export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   USNA: {
     breadcrumbLabel: "Naval Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the United States Naval Academy",
+    heroHeading: "Commemorative Pistols for the Classes of the Naval Academy",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the United States Naval Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
+      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Naval Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
       "This page is the permanent home for the Naval Academy collection. As new classes are added, they will appear here alongside the classes that came before them, so this is always the place to see every Naval Academy edition Firstie Firearms has released.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USNA Naval Academy commemorative on dark tactical background",
@@ -98,9 +98,9 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   },
   USMA: {
     breadcrumbLabel: "United States Military Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the United States Military Academy",
+    heroHeading: "Commemorative Pistols for the Classes of the Military Academy",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the United States Military Academy at West Point, with each class receiving its own class-specific engraving, finish, and presentation case.",
+      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Military Academy at West Point, with each class receiving its own class-specific engraving, finish, and presentation case.",
       "This page is the permanent home for the West Point collection. As new classes are added over time, they will appear here alongside the classes before them, making this the lasting reference point for every West Point edition Firstie Firearms releases.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USMA West Point commemorative on dark tactical background",
@@ -156,9 +156,9 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   },
   USAFA: {
     breadcrumbLabel: "Air Force Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the United States Air Force Academy",
+    heroHeading: "Commemorative Pistols for the Classes of the Air Force Academy",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the United States Air Force Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
+      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Air Force Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
       "This page is the permanent home for the Air Force Academy collection. As new classes are added over time, they will appear here alongside every class before them, making this the lasting reference point for every USAFA edition Firstie Firearms releases.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USAFA Air Force Academy commemorative on dark tactical background",
