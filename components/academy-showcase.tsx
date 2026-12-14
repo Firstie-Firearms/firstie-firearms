@@ -200,6 +200,17 @@ const USMA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
   },
 ]
 
+const USAFA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
+  {
+    src: "/images/usafa-2027-detail-left.svg",
+    alt: "USAFA Class of 2027 custom GLOCK, left-facing view",
+  },
+  {
+    src: "/images/usafa-2027-detail-right.svg",
+    alt: "USAFA Class of 2027 custom GLOCK, right-facing view",
+  },
+]
+
 function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
   if (academy === "USNA" && classYear === "Class of 2027") {
     return USNA_2027_PHOTOS
@@ -819,6 +830,20 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
             </section>
           ) : academy === "USAFA" && classYear === "Class of 2027" ? (
             <section className="container mx-auto px-4 py-8 md:py-16 border-t border-border">
+              <div className="max-w-4xl mx-auto mb-6 md:mb-8 flex items-center justify-center">
+                <ExpandableImage
+                  images={USAFA_2027_DESCRIPTION_IMAGES}
+                  index={0}
+                  accentColor={config.gold}
+                  className="w-1/2 min-w-0"
+                />
+                <ExpandableImage
+                  images={USAFA_2027_DESCRIPTION_IMAGES}
+                  index={1}
+                  accentColor={config.gold}
+                  className="w-1/2 min-w-0"
+                />
+              </div>
               <h2 className="text-2xl md:text-3xl font-bold text-center mb-3 md:mb-4" style={{ color: config.gold }}>
                 {"USAFA Class of 2027\u2019s Custom GLOCK"}
               </h2>
