@@ -44,7 +44,7 @@ export function CartPage() {
               <h2 className="text-2xl font-semibold">Your cart is empty.</h2>
               <p className="text-muted-foreground">Explore the academy collections to find your class commemorative pistol.</p>
             </div>
-            <Button asChild><Link href="/naval-academy-graduation-gifts">View Commemorative Pistols</Link></Button>
+            <Button asChild><Link href="/">View Commemorative Pistols</Link></Button>
           </section>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
