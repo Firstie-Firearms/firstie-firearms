@@ -756,7 +756,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                     {"\u201COn the strength of one link in the cable, dependeth the might of the chain. Who knows when thou mayest be tested? So live that thou bearest the strain.\u201D"}
                   </blockquote>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
-                    {"The chain connects the classes of 1977 and 2027, honoring the Naval Academy tradition of linking generations of graduates and reminding every officer that they are part of something larger than themselves."}
+                    {"The chain connects the classes of "}
+  <strong className="font-semibold text-foreground">{"1977 and 2027"}</strong>
+  {", honoring the Naval Academy tradition of linking generations of graduates and reminding every officer that they are part of something larger than themselves."}
                   </p>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Along the left edge of the slide is the immortal command "}
