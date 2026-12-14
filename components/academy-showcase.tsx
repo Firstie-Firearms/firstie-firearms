@@ -215,12 +215,12 @@ const USMA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
   },
   {
     src: "/images/usma-2027-narrative-corner-1.svg",
-    alt: "First side rail of the USMA Class of 2027 slide engraved with detail from the Legacy Class design",
-    caption: "The Legacy Class",
+    alt: "Side rail of the USMA Class of 2027 slide engraved with oak leaves, acorns, and the Academy motto Duty, Honor, Country",
+    caption: "The Academy Motto",
   },
   {
     src: "/images/usma-2027-narrative-corner-2.svg",
-    alt: "Second side rail of the USMA Class of 2027 slide engraved with detail from the Legacy Class design",
+    alt: "Side rail of the USMA Class of 2027 slide engraved with olive leaves, olives, and the legacy pairing 77 / 27",
     caption: "The Legacy Class",
   },
 ]
@@ -1097,12 +1097,6 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <div className="space-y-3">
                   <ExpandableImage
                     images={USMA_2027_DESCRIPTION_IMAGES}
-                    index={5}
-                    accentColor={config.gold}
-                    className="rounded-lg"
-                  />
-                  <ExpandableImage
-                    images={USMA_2027_DESCRIPTION_IMAGES}
                     index={6}
                     accentColor={config.gold}
                     className="rounded-lg"
@@ -1119,6 +1113,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                     <strong className="font-semibold text-foreground">{"Duty, Honor, Country"}</strong>
                     {"\u2014the three words that have defined West Point\u2019s purpose and character since the coat of arms was formally adopted in 1898."}
                   </p>
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={5}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                 </div>
 
                 <div className="space-y-3">
