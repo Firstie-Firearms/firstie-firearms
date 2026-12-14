@@ -106,6 +106,8 @@ const USNA_2027_HERO_VIDEO_SRC =
 // H.264/AAC in a QuickTime container — served as video/mp4 so Chrome and Firefox play it.
 const USMA_2027_HERO_VIDEO_SRC =
   "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D28FC9F6-0D58-47BC-9B96-1FD4994D14E2%20%281%29-STG9OiDjY3Jcl92AyBGj7lvm9CtKbT.mov"
+const USAFA_2027_HERO_VIDEO_SRC =
+  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D411C968-711D-483A-9077-8E72E4207EB7-2m2NU3ILfi312zmBUN5iM0nmzyMonz.MOV"
 
 const USNA_2027_PHOTOS_BY_NUMBER: ProductPhoto[] = [
   { src: "/usna-2027/photo-01.jpg", alt: "USNA Class of 2027 GLOCK 19X V \u2014 engraved slide detail in vehicle interior" },
@@ -359,11 +361,14 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
   // collection-page hero and class-library card.
   const isUsna2027Hero = !pageTitle && academy === "USNA" && classYear === "Class of 2027"
   const isUsma2027Hero = !pageTitle && academy === "USMA" && classYear === "Class of 2027"
+  const isUsafa2027Hero = !pageTitle && academy === "USAFA" && classYear === "Class of 2027"
   const heroVideoSrc = isUsna2027Hero
     ? USNA_2027_HERO_VIDEO_SRC
     : isUsma2027Hero
       ? USMA_2027_HERO_VIDEO_SRC
-      : null
+      : isUsafa2027Hero
+        ? USAFA_2027_HERO_VIDEO_SRC
+        : null
   const heroImageSrc = isUsna2027Hero
     ? "/usna-2027/usna-collection-hero-pistol.jpg"
     : `/custom-glock-pistol-.jpg?height=800&width=1600&query=custom glock pistol ${academy} military academy on tactical background`
