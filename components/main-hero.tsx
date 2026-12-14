@@ -13,21 +13,21 @@ import {
 
 const academyData = {
   USNA: {
-    name: "United States Naval Academy",
+    name: "Naval Academy",
     shortName: "USNA",
     tagline: "Duty, Honor, Loyalty",
     borderColor: "#002147",
     goldColor: "#b99a6a",
   },
   USMA: {
-    name: "United States Military Academy",
+    name: "Military Academy",
     shortName: "USMA",
     tagline: "Duty, Honor, Country",
     borderColor: "#b99a6a",
     goldColor: "#b99a6a",
   },
   USAFA: {
-    name: "United States Air Force Academy",
+    name: "Air Force Academy",
     shortName: "USAFA",
     tagline: "Integrity, Service, Excellence",
     borderColor: "#6b7280",
@@ -169,7 +169,7 @@ export function MainHero() {
             {"At Firstie Firearms, our mission is to honor the service and sacrifice of military academy graduates by creating custom firearms that reflect their commitment to duty, honor, and country. We believe that those who have dedicated their lives to defending our nation deserve firearms crafted with the same precision, integrity, and excellence they demonstrated throughout their careers. Each limited-edition piece connects its owner to a brotherhood and sisterhood that spans generations—linking past, present, and future defenders of freedom."}
           </p>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-serif">
-            {"We are committed to preserving the traditions and values of the United States Military Academy, United States Naval Academy, and United States Air Force Academy through our work. Through class-year-specific designs, we ensure that every firearm remains exclusive and meaningful. Firstie Firearms is more than a company\u2014it is a tribute to the Long Gray Line, the Fleet, and the Wild Blue Yonder."}
+            {"We are committed to preserving the traditions and values of the Military Academy, Naval Academy, and Air Force Academy through our work. Through class-year-specific designs, we ensure that every firearm remains exclusive and meaningful. Firstie Firearms is more than a company\u2014it is a tribute to the Long Gray Line, the Fleet, and the Wild Blue Yonder."}
           </p>
         </div>
       </section>
