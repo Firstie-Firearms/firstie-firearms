@@ -234,6 +234,31 @@ const USAFA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
     src: "/images/usafa-2027-detail-right.svg",
     alt: "USAFA Class of 2027 custom GLOCK, right-facing view",
   },
+  {
+    src: "/images/usafa-2027-narrative-class.svg",
+    alt: "Class side of the USAFA Class of 2027 slide engraved with a shark mouth, the class motto Omnia Meruntur Nihil Datur, a P-40 Warhawk, the Cadet Chapel and Rampart Range, and SCOURGE",
+    caption: "Honoring the Class of 2027",
+  },
+  {
+    src: "/images/usafa-2027-narrative-service.svg",
+    alt: "Service side of the USAFA Class of 2027 slide engraved with USAFA, a Minuteman ICBM, a satellite, an F-22 Raptor, and a KC-135 refueling",
+    caption: "The Future Force",
+  },
+  {
+    src: "/images/usafa-2027-narrative-academy.svg",
+    alt: "Top of the USAFA Class of 2027 slide engraved with a cadet saber, lightning bolts, the Prop and Wings, Polaris, and a Class of 2027 banner",
+    caption: "A Tribute to the Academy",
+  },
+  {
+    src: "/images/usafa-2027-narrative-side-1.svg",
+    alt: "Side rail of the USAFA Class of 2027 slide engraved with cloud insignia and Fast. Neat. Average.",
+    caption: "Fast. Neat. Average.",
+  },
+  {
+    src: "/images/usafa-2027-narrative-side-2.svg",
+    alt: "Side rail of the USAFA Class of 2027 slide engraved with cloud insignia and the legacy pairing 27 / 77",
+    caption: "The Legacy Class",
+  },
 ]
 
 function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
@@ -885,6 +910,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={2}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the muzzle is the iconic "}
@@ -919,6 +950,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={3}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Force"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The opposite side of the slide honors the domains and communities into which the Class of 2027 will commission. From the rear forward: "}
@@ -936,6 +973,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={4}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The top of the slide celebrates the United States Air Force Academy and the institution that forged the Class of 2027. A "}
@@ -953,6 +996,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={6}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Along the side rails appear the distinctive "}
@@ -963,6 +1012,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                     <strong className="font-semibold text-foreground">{"Fast. Neat. Average."}</strong>
                     {"\u2014the first half of the classic response \u201CFriendly. Good. Good.\u201D Born from the old Cadet Food Acceptability Report and carried forward as a quiet recognition signal among graduates, the phrase has been used for decades as a discreet way for Academy graduates to identify one another, including in the most demanding circumstances."}
                   </p>
+                  <ExpandableImage
+                    images={USAFA_2027_DESCRIPTION_IMAGES}
+                    index={5}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                 </div>
 
                 <div className="space-y-3">
