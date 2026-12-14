@@ -236,7 +236,7 @@ const USAFA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
   },
   {
     src: "/images/usafa-2027-narrative-class.svg",
-    alt: "Class side of the USAFA Class of 2027 slide engraved with a shark mouth, the class motto Omnia Meruntur Nihil Datur, a P-40 Warhawk, the Cadet Chapel and Rampart Range, and SCOURGE",
+    alt: "Class side of the USAFA Class of 2027 slide engraved with a shark mouth, the class motto Omnia Meruntur Nihil Datur, a P-40 Warhawk, the Chapel and Rampart Range, and SCOURGE",
     caption: "Honoring the Class of 2027",
   },
   {
@@ -930,7 +930,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   </p>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Behind the aircraft rises art inspired by the "}
-                    <strong className="font-semibold text-foreground">{"Cadet Chapel"}</strong>
+                    <strong className="font-semibold text-foreground">{"Chapel"}</strong>
                     {", set against the Colorado mountains with the sun setting over the "}
                     <strong className="font-semibold text-foreground">{"Rampart Range"}</strong>
                     {"\u2014the landscape that shaped these cadets. Completing the design at the aft of the slide is the name "}
