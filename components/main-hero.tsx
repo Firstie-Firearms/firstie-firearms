@@ -91,14 +91,18 @@ export function MainHero() {
                         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
                         : academy === "USMA"
                           ? "/images/usma-2027-full-gun.svg"
-                          : `/custom-glock-pistol-.jpg?height=800&width=600&query=custom glock pistol ${academy} military academy themed on tactical background`
+                          : academy === "USAFA"
+                            ? "/images/usafa-2027-full-gun.svg"
+                            : `/custom-glock-pistol-.jpg?height=800&width=600&query=custom glock pistol ${academy} military academy themed on tactical background`
                     }
                     alt={
                       academy === "USNA"
                         ? "Commemorative USNA Class Pistol displayed in an open case with a Naval Academy plaque"
                         : academy === "USMA"
                           ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
-                          : `${academy} Custom GLOCK`
+                          : academy === "USAFA"
+                            ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+                            : `${academy} Custom GLOCK`
                     }
                     className="w-full h-full object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
                     style={academy === "USAFA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
