@@ -198,6 +198,31 @@ const USMA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
     src: "/images/usma-2027-detail-right.svg",
     alt: "USMA Class of 2027 custom GLOCK, right-facing view",
   },
+  {
+    src: "/images/usma-2027-narrative-class.svg",
+    alt: "Class side of the USMA Class of 2027 slide engraved with President George Washington, the tar bucket shako, the class motto, an eagle holding crossed M14 rifles, and USMA",
+    caption: "Honoring the Class of 2027",
+  },
+  {
+    src: "/images/usma-2027-narrative-service.svg",
+    alt: "Service side of the USMA Class of 2027 slide engraved with an M1 Abrams tank, a prone infantryman, an M777 howitzer, an AH-64 Apache helicopter, and ARMY",
+    caption: "The Future Force",
+  },
+  {
+    src: "/images/usma-2027-narrative-academy.svg",
+    alt: "Top of the USMA Class of 2027 slide engraved with a cadet sword, the helmet and sword of Athena, a Class of 2027 banner, and MDCCCII",
+    caption: "A Tribute to the Academy",
+  },
+  {
+    src: "/images/usma-2027-narrative-corner-1.svg",
+    alt: "First side rail of the USMA Class of 2027 slide engraved with detail from the Legacy Class design",
+    caption: "The Legacy Class",
+  },
+  {
+    src: "/images/usma-2027-narrative-corner-2.svg",
+    alt: "Second side rail of the USMA Class of 2027 slide engraved with detail from the Legacy Class design",
+    caption: "The Legacy Class",
+  },
 ]
 
 const USAFA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
@@ -998,6 +1023,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </p>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={2}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"Honoring the Class of 2027"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The class side of the slide is dedicated to the Class of 2027 and incorporates the defining elements of their crest and identity. At the forward portion stands "}
@@ -1020,6 +1051,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={3}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Future Force"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The opposite side of the slide honors the combined-arms power of the modern Army that the Class of 2027 will lead. Toward the muzzle is an "}
@@ -1037,6 +1074,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={4}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Tribute to the Academy"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"The top of the slide celebrates the United States Military Academy and the institution that forged the Class of 2027. A "}
@@ -1052,6 +1095,18 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={5}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
+                  <ExpandableImage
+                    images={USMA_2027_DESCRIPTION_IMAGES}
+                    index={6}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"The Legacy Class"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Along one side rail appear "}
