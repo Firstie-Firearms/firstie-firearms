@@ -103,6 +103,9 @@ const weaponFeatures = [
 const USNA_2027_PHOTO_ORDER = [36, 5, 34, 2, 9, 30, 35, 31, 37, 3, 23, 7, 8, 10, 38, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 4, 24, 25, 26, 27, 28, 29, 32, 33, 6, 1] as const
 const USNA_2027_HERO_VIDEO_SRC =
   "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Final%20Video-9qTfN1nqNy8bfKxmERpMf28uYld2Cw.mp4"
+// H.264/AAC in a QuickTime container — served as video/mp4 so Chrome and Firefox play it.
+const USMA_2027_HERO_VIDEO_SRC =
+  "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/copy_D28FC9F6-0D58-47BC-9B96-1FD4994D14E2%20%281%29-STG9OiDjY3Jcl92AyBGj7lvm9CtKbT.mov"
 
 const USNA_2027_PHOTOS_BY_NUMBER: ProductPhoto[] = [
   { src: "/usna-2027/photo-01.jpg", alt: "USNA Class of 2027 GLOCK 19X V \u2014 engraved slide detail in vehicle interior" },
@@ -337,6 +340,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
   // by every other academy/year. This is the same photo used for the USNA
   // collection-page hero and class-library card.
   const isUsna2027Hero = !pageTitle && academy === "USNA" && classYear === "Class of 2027"
+  const isUsma2027Hero = !pageTitle && academy === "USMA" && classYear === "Class of 2027"
+  const heroVideoSrc = isUsna2027Hero
+    ? USNA_2027_HERO_VIDEO_SRC
+    : isUsma2027Hero
+      ? USMA_2027_HERO_VIDEO_SRC
+      : null
   const heroImageSrc = isUsna2027Hero
     ? "/usna-2027/usna-collection-hero-pistol.jpg"
     : `/custom-glock-pistol-.jpg?height=800&width=1600&query=custom glock pistol ${academy} military academy on tactical background`
@@ -471,8 +480,9 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
           {/* Hero Section */}
           <section className="relative h-[32vh] md:h-[62vh] lg:h-full overflow-hidden bg-background">
             {h1 && <h1 className="sr-only">{h1}</h1>}
-            {isUsna2027Hero ? (
+            {heroVideoSrc ? (
               <video
+                key={heroVideoSrc}
                 autoPlay
                 muted
                 loop
@@ -482,7 +492,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full object-cover object-center"
               >
-                <source src={USNA_2027_HERO_VIDEO_SRC} type="video/mp4" />
+                <source src={heroVideoSrc} type="video/mp4" />
               </video>
             ) : (
               <img
