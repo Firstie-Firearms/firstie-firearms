@@ -925,7 +925,6 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                         index={imageIndex}
                         accentColor={config.gold}
                         className="rounded-lg"
-                        imageClassName="aspect-[4/5] object-cover scale-[1.15]"
                       />
                     ))}
                   </div>
