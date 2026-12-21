@@ -152,10 +152,27 @@ const USNA_2027_PHOTOS_BY_NUMBER: ProductPhoto[] = [
 
 const USNA_2027_PHOTOS = USNA_2027_PHOTO_ORDER.map((number) => USNA_2027_PHOTOS_BY_NUMBER[number - 1])
 
-  const USMA_2027_PHOTOS: ProductPhoto[] = Array.from({ length: 8 }, (_, index) => ({
+  const USMA_2027_CASE_PHOTO_ALTS = [
+  "USMA Class of 2027 pistol resting in the open presentation case with the West Point Alma Mater insert",
+  "Close-up of the engraved slide reading Earned Not Given with an eagle and crossed rifles above a Class of 2027 plaque",
+  "Top-down view of the engraved slide showing the Class of 2027 banner and sword above the presentation case",
+  "Open presentation case with Earned Not Given lid plaque and the pistol set in the United States Military Academy insert",
+  "Closed black presentation case with the gold Firstie Firearms logo badge",
+  "Open case with the pistol, gold magazines, and ARMY accessory tray beneath the Earned Not Given plaque",
+  "Angled view of the open case with the pistol, gold magazines, and ARMY accessory tray",
+  "Open case lower tray with two gold magazines and the ARMY accessory compartment",
+  ]
+  
+  const USMA_2027_PHOTOS: ProductPhoto[] = Array.from({ length: 8 }, (_, index) => [
+  {
   src: `/images/usma-2027-gallery-${index + 1}.svg`,
-  alt: `USMA Class of 2027 custom GLOCK 19X V \u2014 photo ${index + 1} of 8`,
-  }))
+  alt: `USMA Class of 2027 custom GLOCK 19X V \u2014 photo ${index * 2 + 1} of 16`,
+  },
+  {
+  src: `/images/usma-2027-case-${index + 1}.jpg`,
+  alt: USMA_2027_CASE_PHOTO_ALTS[index],
+  },
+  ]).flat()
 
 const USAFA_2027_PHOTOS: ProductPhoto[] = Array.from({ length: 10 }, (_, index) => ({
   src: `/images/usafa-2027-gallery-${index + 1}.svg`,
