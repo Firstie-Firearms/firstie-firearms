@@ -229,6 +229,11 @@ const USNA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
     alt: "USNA Class of 2027 presentation case with the pistol tray removed, revealing the lower compartment with magazines and a fixed Navy anchor",
     caption: "A Presentation Worthy of the Occasion",
   },
+  {
+    src: "/images/usma-2027-gift-2.svg",
+    alt: "Class of 2027 custom GLOCK and presentation case detail",
+    caption: "A Gift That Lasts a Lifetime",
+  },
 ]
 
 const USMA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
@@ -264,6 +269,26 @@ const USMA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
     src: "/images/usma-2027-narrative-corner-2.svg",
     alt: "Side rail of the USMA Class of 2027 slide engraved with olive leaves, olives, and the legacy pairing 77 / 27",
     caption: "The Legacy Class",
+  },
+  {
+    src: "/images/usma-2027-presentation-1.svg",
+    alt: "USMA Class of 2027 presentation case with the engraved GLOCK",
+    caption: "A Presentation Worthy of the Occasion",
+  },
+  {
+    src: "/images/usma-2027-presentation-2.png",
+    alt: "USMA Class of 2027 presentation case open, with the Earned Not Given plaque in the lid, the engraved GLOCK, gold magazines, and an ARMY compartment",
+    caption: "A Presentation Worthy of the Occasion",
+  },
+  {
+    src: "/images/usma-2027-gift-1.svg",
+    alt: "USMA Class of 2027 custom GLOCK and presentation case",
+    caption: "A Gift That Lasts a Lifetime",
+  },
+  {
+    src: "/images/usma-2027-gift-2.svg",
+    alt: "USMA Class of 2027 custom GLOCK and presentation case detail",
+    caption: "A Gift That Lasts a Lifetime",
   },
 ]
 
@@ -938,6 +963,12 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <ExpandableImage
+                    images={USNA_2027_DESCRIPTION_IMAGES}
+                    index={9}
+                    accentColor={config.gold}
+                    className="rounded-lg"
+                  />
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Whether purchased for a graduating midshipman, proud parent, family member, sponsor, or mentor, the USNA Class of 2027\u2019s Custom GLOCK 19X V stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation."}
@@ -1255,6 +1286,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    {[7, 8].map((imageIndex) => (
+                      <ExpandableImage
+                        key={imageIndex}
+                        images={USMA_2027_DESCRIPTION_IMAGES}
+                        index={imageIndex}
+                        accentColor={config.gold}
+                        className="rounded-lg"
+                      />
+                    ))}
+                  </div>
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Presentation Worthy of the Occasion"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Each USMA Class of 2027 Custom GLOCK is housed in a purpose-built presentation case. The interior features Academy-inspired elements, dense closed-cell foam that securely holds the pistol and magazines, and a lower compartment for additional magazines and personal keepsakes. The case is built to protect a firearm that is meant to be carried, trained with, and passed down\u2014not merely displayed."}
@@ -1262,6 +1304,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    {[9, 10].map((imageIndex) => (
+                      <ExpandableImage
+                        key={imageIndex}
+                        images={USMA_2027_DESCRIPTION_IMAGES}
+                        index={imageIndex}
+                        accentColor={config.gold}
+                        className="rounded-lg"
+                      />
+                    ))}
+                  </div>
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Whether purchased for a graduating cadet, a proud parent, a family member, a sponsor, or a mentor, the USMA Class of 2027\u2019s Custom GLOCK stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation."}
