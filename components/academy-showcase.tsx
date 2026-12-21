@@ -202,6 +202,16 @@ const USNA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
     alt: "Engraved USNA Class of 2027 slide artwork featuring the Don't Give Up the Ship motto",
     caption: "Custom Finishes and Upgrades",
   },
+  {
+    src: "/images/presentation-case-1.svg",
+    alt: "USNA Class of 2027 presentation case open, with the \u201cDon\u2019t Give Up the Ship\u201d plaque in the lid and the engraved GLOCK 19X V resting on the blue Class of 2027 tray",
+    caption: "A Presentation Worthy of the Occasion",
+  },
+  {
+    src: "/images/presentation-case-2.svg",
+    alt: "USNA Class of 2027 presentation case with the pistol tray removed, revealing the lower compartment with magazines and a fixed Navy anchor",
+    caption: "A Presentation Worthy of the Occasion",
+  },
 ]
 
 const USMA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
@@ -890,6 +900,18 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    {[7, 8].map((imageIndex) => (
+                      <ExpandableImage
+                        key={imageIndex}
+                        images={USNA_2027_DESCRIPTION_IMAGES}
+                        index={imageIndex}
+                        accentColor={config.gold}
+                        className="rounded-lg"
+                        imageClassName="aspect-[4/5] object-cover scale-[1.15]"
+                      />
+                    ))}
+                  </div>
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Presentation Worthy of the Occasion"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"A commemorative firearm deserves a presentation equal to the achievement it honors. Each USNA Class of 2027 Custom GLOCK 19X V is housed in an exclusive two-level presentation case designed specifically for this class. Framed by Navy anchors, the inside lid features the mission of the United States Naval Academy, while dense, closed-cell black-core foam securely protects the pistol and included magazines. A lower compartment provides dedicated storage for additional magazines and personal keepsakes, centered around a fixed Navy anchor symbolizing a lifetime of service."}
