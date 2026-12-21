@@ -326,6 +326,26 @@ const USAFA_2027_DESCRIPTION_IMAGES: ProductPhoto[] = [
     alt: "Side rail of the USAFA Class of 2027 slide engraved with cloud insignia and the legacy pairing 27 / 77",
     caption: "The Legacy Class",
   },
+  {
+    src: "/images/usafa-2027-presentation-1.svg",
+    alt: "USAFA Class of 2027 presentation case with the engraved GLOCK",
+    caption: "A Presentation Worthy of the Occasion",
+  },
+  {
+    src: "/images/usafa-2027-presentation-2.png",
+    alt: "USAFA Class of 2027 presentation case open, with the Give 'Er the Gun plaque in the lid, the engraved GLOCK, blue magazines, and a Prop and Wings compartment",
+    caption: "A Presentation Worthy of the Occasion",
+  },
+  {
+    src: "/images/usafa-2027-gift-1.svg",
+    alt: "USAFA Class of 2027 custom GLOCK and presentation case",
+    caption: "A Gift That Lasts a Lifetime",
+  },
+  {
+    src: "/images/usma-2027-gift-2.svg",
+    alt: "Closed Firstie Firearms presentation case with the gold FF logo",
+    caption: "A Gift That Lasts a Lifetime",
+  },
 ]
 
 function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
@@ -1130,6 +1150,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    {[7, 8].map((imageIndex) => (
+                      <ExpandableImage
+                        key={imageIndex}
+                        images={USAFA_2027_DESCRIPTION_IMAGES}
+                        index={imageIndex}
+                        accentColor={config.gold}
+                        className="rounded-lg"
+                      />
+                    ))}
+                  </div>
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Presentation Worthy of the Occasion"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Each USAFA Class of 2027 Custom GLOCK is housed in a purpose-built presentation case. The interior features Academy-inspired elements, dense closed-cell foam that securely holds the pistol and magazines, and a lower compartment for additional magazines and personal keepsakes. The case is built to protect a firearm that is meant to be carried, trained with, and passed down\u2014not merely displayed."}
@@ -1137,6 +1168,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </div>
 
                 <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-3">
+                    {[9, 10].map((imageIndex) => (
+                      <ExpandableImage
+                        key={imageIndex}
+                        images={USAFA_2027_DESCRIPTION_IMAGES}
+                        index={imageIndex}
+                        accentColor={config.gold}
+                        className="rounded-lg"
+                      />
+                    ))}
+                  </div>
                   <h3 className="text-lg md:text-xl font-bold" style={{ color: config.gold }}>{"A Gift That Lasts a Lifetime"}</h3>
                   <p className="text-sm md:text-base text-muted-foreground leading-relaxed font-serif">
                     {"Whether purchased for a graduating cadet, a proud parent, a family member, a sponsor, or a mentor, the USAFA Class of 2027\u2019s Custom GLOCK stands as a lasting tribute to sacrifice, achievement, and the beginning of a career dedicated to serving the nation in air, space, and cyberspace."}
