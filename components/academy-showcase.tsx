@@ -175,10 +175,26 @@ const USNA_2027_PHOTOS = USNA_2027_PHOTO_ORDER.map((number) => USNA_2027_PHOTOS_
   },
   ]).flat()
 
-const USAFA_2027_PHOTOS: ProductPhoto[] = Array.from({ length: 10 }, (_, index) => ({
+const USAFA_2027_CASE_PHOTO_ALTS = [
+  "USAFA Class of 2027 pistol set in the presentation case insert engraved Class of 2027, United States Air Force Academy",
+  "Open presentation case with the Third Verse plaque, the engraved pistol, and gold magazines beneath the Give 'Er the Gun lid plaque",
+  "Open presentation case with the Give 'Er the Gun lid plaque and the pistol set in the Air Force Academy insert",
+  "Close-up of the rear slide engraving reading Class of 2027 with the gold barrel hood",
+  "Open case lower tray with the engraved pistol, two gold magazines, and the Air Force wings and propeller compartment",
+  "Close-up of the engraved slide front with shark-tooth nose art and the gold barrel bushing",
+  "Close-up of the engraved slide and gold barrel above the Class of 2027 case insert",
+]
+
+const USAFA_2027_GALLERY_PHOTOS: ProductPhoto[] = Array.from({ length: 10 }, (_, index) => ({
   src: `/images/usafa-2027-gallery-${index + 1}.svg`,
-  alt: `USAFA Class of 2027 custom GLOCK 19X V \u2014 photo ${index + 1} of 10`,
+  alt: `USAFA Class of 2027 custom GLOCK 19X V \u2014 product photo ${index + 1}`,
 }))
+
+const USAFA_2027_PHOTOS: ProductPhoto[] = USAFA_2027_GALLERY_PHOTOS.flatMap((photo, index) =>
+  index < USAFA_2027_CASE_PHOTO_ALTS.length
+    ? [photo, { src: `/images/usafa-2027-case-${index + 1}.jpg`, alt: USAFA_2027_CASE_PHOTO_ALTS[index] }]
+    : [photo],
+)
 
 /**
  * Images embedded in the USNA Class of 2027 description copy, in the order
