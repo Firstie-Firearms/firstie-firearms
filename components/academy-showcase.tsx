@@ -3,6 +3,7 @@ import { Target, Crosshair, Shield, Gauge, Flame, Briefcase } from "lucide-react
 import { Card } from "@/components/ui/card"
 import { ReleaseNotificationRibbonButton } from "@/components/release-notification-button"
 import { CommerceOrderButton, StickyOrderButton } from "@/components/sticky-order-button"
+import { VariantSelector } from "@/components/variant-selector"
 import { ProductPhotoCarousel, type ProductPhoto } from "@/components/product-photo-carousel"
 import { ExpandableImage } from "@/components/expandable-image"
 import { SiteBreadcrumb, type SiteBreadcrumbItem } from "@/components/site-breadcrumb"
@@ -498,6 +499,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </h2>
                 <p className="mt-1 text-2xl font-bold" style={{ color: config.gold }}>$2,395.00</p>
                 <p className="mt-0.5 text-sm text-muted-foreground">Custom pistol &amp; presentation case</p>
+                <VariantSelector productKey={productKey} gold={config.gold} placement="sidebar" className="mt-4" />
                 <CommerceOrderButton
                   label="ORDER NOW"
                   gold={config.gold}
@@ -553,6 +555,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 </h2>
                 <p className="mt-1 text-2xl font-bold" style={{ color: config.gold }}>$2,395.00</p>
                 <p className="mt-0.5 text-sm text-muted-foreground">Custom pistol &amp; presentation case</p>
+                <VariantSelector productKey={productKey} gold={config.gold} placement="mobile" className="mx-auto mt-4 max-w-xs text-left" />
                 <CommerceOrderButton
                   label="ORDER NOW"
                   gold={config.gold}

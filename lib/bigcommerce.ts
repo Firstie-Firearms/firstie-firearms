@@ -196,13 +196,13 @@ export function normalizeCart(
   }
 }
 
-export async function getProductBySku(sku: string) {
+export async function getProductBySku(sku: string, variantSku: string = sku) {
   const params = new URLSearchParams({ sku, include: "variants" })
   const products = await request<BigCommerceCatalogProduct[]>(
     `/catalog/products?${params.toString()}`,
   )
   const product = products.find((candidate) => candidate.sku === sku)
-  const variant = product?.variants?.find((candidate) => candidate.sku === sku)
+  const variant = product?.variants?.find((candidate) => candidate.sku === variantSku)
 
   if (!product || !variant) {
     throw new BigCommerceError("The requested product SKU was not found.", 404)

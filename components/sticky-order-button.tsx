@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation"
 import { Loader2 } from "lucide-react"
 import { useCart } from "@/components/cart-provider"
 import { ReleaseNotificationButton } from "@/components/release-notification-button"
+import { focusVisibleVariantSelector, useSelectedVariant } from "@/components/variant-selector"
+import { productHasVariants } from "@/lib/commerce-products"
 
 interface CommerceOrderButtonProps {
   label: string
@@ -23,10 +25,16 @@ export function CommerceOrderButton({
 }: CommerceOrderButtonProps) {
   const router = useRouter()
   const { addItem, isMutating } = useCart()
+  const { selectedSku } = useSelectedVariant(productKey)
+  const needsVariant = productKey ? productHasVariants(productKey) : false
 
   const handleOrder = async () => {
     if (!productKey || !isConfigured || isMutating) return
-    const added = await addItem(productKey, 1)
+    if (needsVariant && !selectedSku) {
+      focusVisibleVariantSelector(productKey)
+      return
+    }
+    const added = await addItem(productKey, 1, needsVariant ? selectedSku ?? undefined : undefined)
     if (added) router.push("/cart")
   }
 
