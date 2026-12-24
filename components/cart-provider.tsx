@@ -9,7 +9,7 @@ interface CartContextValue {
   isLoading: boolean
   isMutating: boolean
   error: string | null
-  addItem: (productKey: string, quantity?: number) => Promise<boolean>
+  addItem: (productKey: string, quantity?: number, variantSku?: string) => Promise<boolean>
   updateItem: (itemId: string, quantity: number) => Promise<void>
   removeItem: (itemId: string) => Promise<void>
   checkout: () => Promise<void>
@@ -72,11 +72,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       isLoading,
       isMutating,
       error: actionError ?? (loadError instanceof Error ? loadError.message : null),
-      addItem: (productKey, quantity = 1) =>
+      addItem: (productKey, quantity = 1, variantSku) =>
         runMutation(() =>
           cartRequest("/api/cart/items", {
             method: "POST",
-            body: JSON.stringify({ productKey, quantity }),
+            body: JSON.stringify({ productKey, quantity, ...(variantSku ? { variantSku } : {}) }),
           }),
         ),
       updateItem: async (itemId, quantity) => {
