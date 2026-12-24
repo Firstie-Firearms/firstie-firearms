@@ -223,7 +223,7 @@ export async function createCart(
     process.env.BIGCOMMERCE_CHANNEL_ID
 
   const cart = await request<BigCommerceCart>(
-    "/carts?include=${CART_INCLUDE}",
+    `/carts?include=${CART_INCLUDE}`,
     {
       method: "POST",
       body: JSON.stringify({
