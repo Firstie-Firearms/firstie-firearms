@@ -47,8 +47,8 @@ export const COMMERCE_PRODUCTS: Record<string, CommerceProductMapping> = {
     sku: "USAFA-2027-G19XV",
     optionName: "Color",
     variants: [
-      { sku: "USAFA-2027-G19XV-BO", label: "Bolt Blue", swatch: "#1f4fd1" },
-      { sku: "USAFA-2027-G19XV-GO", label: "Gold - '27 Class Color", swatch: "#c9a24a" },
+      { sku: "USAFA-2027-G19XV-BLUE", label: "Bolt Blue", swatch: "#1f4fd1" },
+      { sku: "USAFA-2027-G19XV-GOLD", label: "Gold - '27 Class Color", swatch: "#c9a24a" },
     ],
   },
 };
