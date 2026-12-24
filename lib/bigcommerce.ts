@@ -4,6 +4,9 @@ import type { CommerceCart, CartItem } from "@/lib/cart-types"
 
 const API_VERSION = "v3"
 
+// BigCommerce omits line item options (e.g. the selected Color) unless they are explicitly included.
+const CART_INCLUDE = "redirect_urls,line_items.physical_items.options"
+
 type BigCommerceItem = {
   id: string
   product_id: number
@@ -220,7 +223,7 @@ export async function createCart(
     process.env.BIGCOMMERCE_CHANNEL_ID
 
   const cart = await request<BigCommerceCart>(
-    "/carts?include=redirect_urls",
+    "/carts?include=${CART_INCLUDE}",
     {
       method: "POST",
       body: JSON.stringify({
@@ -248,7 +251,7 @@ export async function getCart(
     await request<BigCommerceCart>(
       `/carts/${encodeURIComponent(
         cartId,
-      )}?include=redirect_urls`,
+      )}?include=${CART_INCLUDE}`,
     ),
   )
 }
@@ -262,7 +265,7 @@ export async function addCartItem(
   const cart = await request<BigCommerceCart>(
     `/carts/${encodeURIComponent(
       cartId,
-    )}/items?include=redirect_urls`,
+    )}/items?include=${CART_INCLUDE}`,
     {
       method: "POST",
       body: JSON.stringify({
@@ -296,7 +299,7 @@ export async function updateCartItem(
       cartId,
     )}/items/${encodeURIComponent(
       itemId,
-    )}?include=redirect_urls`,
+    )}?include=${CART_INCLUDE}`,
     {
       method: "PUT",
       body: JSON.stringify({
@@ -342,7 +345,7 @@ export async function getCheckoutUrl(
   const cart = await request<BigCommerceCart>(
     `/carts/${encodeURIComponent(
       cartId,
-    )}?include=redirect_urls`,
+    )}?include=${CART_INCLUDE}`,
   )
 
   const itemCount =
