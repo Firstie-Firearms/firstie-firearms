@@ -803,7 +803,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                   <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Purchase Restrictions</h3>
                   <p className="text-sm text-muted-foreground">This firearm is not available for sale or shipment to:</p>
                   <ul className="space-y-1.5">
-                    {["California", "Maryland", "District of Columbia"].map((item) => (
+                    {["California", "District of Columbia"].map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
                         <span className="mt-1.5 w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: config.gold }} />
                         {item}
@@ -1545,7 +1545,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
               <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Purchase Restrictions</h3>
               <p className="text-sm text-muted-foreground">This firearm is not available for sale or shipment to:</p>
               <ul className="space-y-1.5">
-                {["California", "Maryland", "District of Columbia"].map((item) => (
+                {["California", "District of Columbia"].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-muted-foreground">
                     <span className="mt-1.5 w-1 h-1 rounded-full shrink-0" style={{ backgroundColor: config.gold }} />
                     {item}
