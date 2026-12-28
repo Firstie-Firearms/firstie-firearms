@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: ReunionsPageProps): Promise<M
   }
 
   const academyName = academyNames[academyKey]
-  const title = `${academyName} Reunions Commemorative Pistol | Firstie Firearms`
+  const shortAcademyName = ACADEMY_PAGE_CONTENT[academyKey].breadcrumbLabel.replace(/^United States /, "")
+  const title = `${shortAcademyName} Reunion Pistol | Firstie Firearms`
   const description = `Get updates on the ${academyName} Reunions commemorative pistol, a made-to-order gift honoring the milestone reunion years of service academy graduates.`
   const canonicalUrl = `${BASE_URL}/${academy.toLowerCase()}/reunions`
 
