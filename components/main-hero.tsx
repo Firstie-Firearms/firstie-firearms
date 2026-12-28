@@ -131,17 +131,17 @@ export function MainHero() {
                     style={academy === "USAFA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
                   />
 
-                  <div className="absolute bottom-0 left-0 right-0 z-20 flex items-start justify-between gap-3 p-4 md:gap-4 md:p-6">
-                    <div className="flex min-w-0 flex-col gap-2 md:gap-3">
-                      <h3 className="whitespace-nowrap text-2xl md:text-3xl font-bold leading-tight" style={{ color: academyData[academy].goldColor }}>
+                  <div className="absolute bottom-0 left-0 right-0 z-20 flex flex-row items-start justify-between gap-3 p-4 md:flex-col md:justify-start lg:flex-row lg:justify-between lg:gap-4 lg:p-6">
+                    <div className="flex min-w-0 flex-col gap-2 lg:gap-3">
+                      <h3 className="whitespace-nowrap text-2xl lg:text-3xl font-bold leading-tight" style={{ color: academyData[academy].goldColor }}>
                         {academyData[academy].shortName}
                       </h3>
                       <p className="min-h-10 text-sm leading-5 text-white font-serif">{academyData[academy].tagline}</p>
                     </div>
 
-                    <div className="flex max-w-[55%] shrink-0 flex-col items-end gap-2 text-right">
+                    <div className="flex max-w-[55%] shrink-0 flex-col items-end gap-2 text-right md:max-w-full md:items-start md:text-left lg:max-w-[55%] lg:items-end lg:text-right">
                       <div
-                        className="inline-flex max-w-full flex-col self-end px-2 py-1 text-left text-xs font-mono border rounded"
+                        className="inline-flex max-w-full flex-col self-end md:self-start lg:self-end px-2 py-1 text-left text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
@@ -157,7 +157,7 @@ export function MainHero() {
                           ))}
                       </div>
                       <div
-                        className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
+                        className="inline-block max-w-full self-end md:self-start lg:self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
