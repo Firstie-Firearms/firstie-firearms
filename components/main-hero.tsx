@@ -37,7 +37,7 @@ const academyData = {
   USCGA: {
     name: "Coast Guard Academy",
     shortName: "USCGA",
-    tagline: "Honor, Respect, Devotion to Duty",
+    tagline: "Honor, Respect, Devotion",
     borderColor: "#003366",
     goldColor: "#b99a6a",
   },
