@@ -52,7 +52,10 @@ export function Header() {
                 className="flex items-center gap-1 text-lg font-bold cursor-default"
                 style={{ color: "#b8946a" }}
               >
-                {label}
+                <span className="flex flex-col items-center text-center leading-tight">
+                  <span>{label.replace(/ Academy$/, "")}</span>
+                  <span>{"Academy"}</span>
+                </span>
                 <ChevronDown className="w-4 h-4" />
               </div>
 
