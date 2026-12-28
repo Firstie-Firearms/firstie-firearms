@@ -10,7 +10,7 @@ const MAX_FIELD_LENGTH = 200
 const MAX_CLASS_YEAR = 2100
 const MIN_CLASS_YEAR = 1802
 
-const ACADEMY_CODES = new Set<string>(["USNA", "USMA", "USAFA"])
+const ACADEMY_CODES = new Set<string>(["USNA", "USMA", "USAFA", "USCGA", "USMMA"])
 
 /** A validated reunion inquiry, ready to be turned into an email. */
 export interface ReunionInquiry {

@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button"
 import { useCart } from "@/components/cart-provider"
 import { motion, AnimatePresence } from "framer-motion"
 import type { Academy } from "@/types"
-import { ACADEMY_TO_SLUG, academyCollectionHref } from "@/lib/academies"
-
-const CLASS_YEARS = ["2027", "2028", "2029", "2030"]
+import { ACADEMY_TO_SLUG, academyCollectionHref, getAcademyClassYears } from "@/lib/academies"
 
 const NAV_ITEMS: { label: string; academy: Academy }[] = [
   { label: "Naval Academy", academy: "USNA" },
   { label: "Military Academy", academy: "USMA" },
   { label: "Air Force Academy", academy: "USAFA" },
+  { label: "Coast Guard Academy", academy: "USCGA" },
+  { label: "Merchant Marine Academy", academy: "USMMA" },
 ]
 
 export function Header() {
@@ -40,7 +40,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-4 lg:gap-6">
           {NAV_ITEMS.map(({ label, academy }) => (
             <div
               key={academy}
@@ -49,7 +49,7 @@ export function Header() {
               onMouseLeave={() => setOpenDropdown(null)}
             >
               <div
-                className="flex items-center gap-1 text-lg font-bold cursor-default"
+                className="flex items-center gap-1 text-sm lg:text-base xl:text-lg font-bold cursor-default"
                 style={{ color: "#b8946a" }}
               >
                 <span className="flex flex-col items-center text-center leading-tight">
@@ -77,7 +77,7 @@ export function Header() {
                     >
                       {`All ${label} Classes`}
                     </Link>
-                    {CLASS_YEARS.map((year) => (
+                    {getAcademyClassYears(academy).map((year) => (
                       <Link
                         key={year}
                         href={`/${ACADEMY_TO_SLUG[academy]}/${year}`}
@@ -104,10 +104,11 @@ export function Header() {
 
           <Link
             href="/heritage"
-            className="text-lg font-bold hover:opacity-80 transition-opacity"
+            className="flex flex-col items-center text-center leading-tight text-sm lg:text-base xl:text-lg font-bold hover:opacity-80 transition-opacity"
             style={{ color: "#b8946a" }}
           >
-            {"Our Heritage"}
+            <span>{"Our"}</span>
+            <span>{"Heritage"}</span>
           </Link>
           <Link
             href="/cart"
@@ -187,7 +188,7 @@ export function Header() {
                       >
                         {`All ${label} Classes`}
                       </Link>
-                      {CLASS_YEARS.map((year) => (
+                      {getAcademyClassYears(academy).map((year) => (
                         <Link
                           key={year}
                           href={`/${ACADEMY_TO_SLUG[academy]}/${year}`}

@@ -2,8 +2,8 @@ import type { Academy } from "@/types"
 import { academyNames } from "@/types"
 import {
   ACADEMY_TO_SLUG,
-  CLASS_YEARS,
   classYearLabel,
+  getAcademyClassYears,
   getComingSoonLabel,
   isClassAvailable,
   isOrderableClass,
@@ -24,7 +24,13 @@ export interface AcademyClassCollectionItem {
   ctaLabel: string
 }
 
-const SHORT_NAMES: Record<Academy, string> = { USNA: "USNA", USMA: "USMA", USAFA: "USAFA" }
+const SHORT_NAMES: Record<Academy, string> = {
+  USNA: "USNA",
+  USMA: "USMA",
+  USAFA: "USAFA",
+  USCGA: "USCGA",
+  USMMA: "USMMA",
+}
 
 /**
  * Builds the class library for a single academy from the shared CLASS_YEARS
@@ -43,7 +49,7 @@ export function getAcademyClasses(academy: Academy): AcademyClassCollectionItem[
   const shortName = SHORT_NAMES[academy]
   const academyName = academyNames[academy]
 
-  return [...CLASS_YEARS]
+  return [...getAcademyClassYears(academy)]
     .sort((a, b) => Number(a) - Number(b))
     .map((year) => {
       const label = classYearLabel(year)

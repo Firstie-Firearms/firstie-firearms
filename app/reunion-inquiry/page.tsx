@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Contact Firstie Firearms about a limited commemorative service academy reunion edition.",
 }
 
-const academyCodes = new Set<Academy>(["USNA", "USMA", "USAFA"])
+const academyCodes = new Set<Academy>(["USNA", "USMA", "USAFA", "USCGA", "USMMA"])
 
 export default async function ReunionInquiryPage({
   searchParams,

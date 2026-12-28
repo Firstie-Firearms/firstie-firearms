@@ -48,6 +48,20 @@ const academyConfig = {
     gold: "#b99a6a",
     crest: "/usafa-shield.svg",
   },
+  USCGA: {
+    name: "United States Coast Guard Academy",
+    shortName: "USCGA",
+    color: "#003366",
+    gold: "#b99a6a",
+    crest: "",
+  },
+  USMMA: {
+    name: "United States Merchant Marine Academy",
+    shortName: "USMMA",
+    color: "#002B5C",
+    gold: "#b99a6a",
+    crest: "",
+  },
 }
 
 const weaponFeatures = [

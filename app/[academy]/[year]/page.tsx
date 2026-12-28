@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { AcademyShowcase } from "@/components/academy-showcase"
-import { ACADEMY_SLUGS, CLASS_YEARS, academyCollectionHref, classYearLabel } from "@/lib/academies"
+import { ACADEMY_SLUGS, academyCollectionHref, classYearLabel, getAcademyClassYears, isAcademyClassYear } from "@/lib/academies"
 import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema"
 import { ACADEMY_PAGE_CONTENT } from "@/lib/academy-page-content"
 import { academyNames } from "@/types"
@@ -49,8 +49,8 @@ function getPageSeo(academyKey: string, year: string): { title: string; descript
 }
 
 export async function generateStaticParams() {
-  return Object.keys(ACADEMY_SLUGS).flatMap((academy) =>
-    CLASS_YEARS.map((year) => ({ academy, year })),
+  return Object.entries(ACADEMY_SLUGS).flatMap(([academy, academyKey]) =>
+    getAcademyClassYears(academyKey).map((year) => ({ academy, year })),
   )
 }
 
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: AcademyPageProps): Promise<Me
   const { academy, year } = await params
   const academyKey = ACADEMY_SLUGS[academy.toLowerCase()]
 
-  if (!academyKey || !CLASS_YEARS.includes(year)) {
+  if (!academyKey || !isAcademyClassYear(academyKey, year)) {
     return { title: "Firstie Firearms" }
   }
 
@@ -95,7 +95,7 @@ export default async function AcademyPage({ params }: AcademyPageProps) {
   const { academy, year } = await params
   const academyKey = ACADEMY_SLUGS[academy.toLowerCase()]
 
-  if (!academyKey || !CLASS_YEARS.includes(year)) {
+  if (!academyKey || !isAcademyClassYear(academyKey, year)) {
     notFound()
   }
 

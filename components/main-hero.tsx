@@ -5,8 +5,8 @@ import { motion } from "framer-motion"
 import { Card } from "@/components/ui/card"
 import type { Academy } from "@/types"
 import {
-  CURRENT_AVAILABLE_YEAR,
   academyCollectionHref,
+  getFeaturedClassYear,
   getComingSoonLabel,
   isPreviewImageGrayedOut,
 } from "@/lib/academies"
@@ -33,7 +33,23 @@ const academyData = {
     borderColor: "#6b7280",
     goldColor: "#b99a6a",
   },
+  USCGA: {
+    name: "Coast Guard Academy",
+    shortName: "USCGA",
+    tagline: "Honor, Respect, Devotion to Duty",
+    borderColor: "#003366",
+    goldColor: "#b99a6a",
+  },
+  USMMA: {
+    name: "Merchant Marine Academy",
+    shortName: "USMMA",
+    tagline: "Acta Non Verba",
+    borderColor: "#6b7280",
+    goldColor: "#b99a6a",
+  },
 }
+
+const PLACEHOLDER_PISTOL_SRC = "/custom-glock-pistol-.jpg"
 
 export function MainHero() {
   return (
@@ -62,9 +78,10 @@ export function MainHero() {
 
       {/* Academy Selection Grid */}
       <section className="container mx-auto px-4 py-8 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-6 md:gap-8">
           {(Object.keys(academyData) as Academy[]).map((academy, index) => {
-            const grayedOut = isPreviewImageGrayedOut(academy, CURRENT_AVAILABLE_YEAR)
+            const featuredYear = getFeaturedClassYear(academy)
+            const grayedOut = isPreviewImageGrayedOut(academy, featuredYear)
 
             return (
               <motion.div
@@ -72,7 +89,7 @@ export function MainHero() {
                 initial={{ y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="flex flex-col gap-3 md:gap-4"
+                className={`flex flex-col gap-3 md:gap-4 md:col-span-2 ${index === 3 ? "md:col-start-2" : ""}`}
               >
                 <h2 className="text-base md:text-lg font-bold tracking-wide text-center" style={{ color: "#b8946a" }}>{academyData[academy].name}</h2>
 
@@ -93,7 +110,7 @@ export function MainHero() {
                           ? "/images/usma-2027-full-gun.svg"
                           : academy === "USAFA"
                             ? "/images/usafa-2027-full-gun.svg"
-                            : `/custom-glock-pistol-.jpg?height=800&width=600&query=custom glock pistol ${academy} military academy themed on tactical background`
+                            : PLACEHOLDER_PISTOL_SRC
                     }
                     alt={
                       academy === "USNA"
@@ -102,7 +119,7 @@ export function MainHero() {
                           ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
                           : academy === "USAFA"
                             ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
-                            : `${academy} Custom GLOCK`
+                            : `${academyData[academy].name} commemorative GLOCK pistol`
                     }
                     className="w-full h-full object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
                     style={academy === "USAFA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
@@ -125,7 +142,7 @@ export function MainHero() {
                           backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
-                        {getComingSoonLabel(academy, CURRENT_AVAILABLE_YEAR)}
+                        {getComingSoonLabel(academy, featuredYear)}
                       </div>
                       <div
                         className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"

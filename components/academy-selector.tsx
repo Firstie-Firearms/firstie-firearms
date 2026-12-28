@@ -11,7 +11,7 @@ interface AcademySelectorProps {
 }
 
 export function AcademySelector({ selectedAcademy, onSelectAcademy }: AcademySelectorProps) {
-  const academies: Academy[] = ["USNA", "USMA", "USAFA"]
+  const academies: Academy[] = ["USNA", "USMA", "USAFA", "USCGA", "USMMA"]
 
   useEffect(() => {
     const colors = academyColors[selectedAcademy]

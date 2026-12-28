@@ -20,6 +20,8 @@ const academyNames: Record<Academy, string> = {
   USNA: "United States Naval Academy",
   USMA: "United States Military Academy",
   USAFA: "United States Air Force Academy",
+  USCGA: "United States Coast Guard Academy",
+  USMMA: "United States Merchant Marine Academy",
 }
 
 const SUCCESS_MESSAGE =
