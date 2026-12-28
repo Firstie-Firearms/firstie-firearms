@@ -133,22 +133,28 @@ export function MainHero() {
 
                   <div className="absolute bottom-0 left-0 right-0 z-20 flex items-start justify-between gap-3 p-4 md:gap-4 md:p-6">
                     <div className="flex min-w-0 flex-col gap-2 md:gap-3">
-                      <h3 className="text-2xl md:text-3xl font-bold" style={{ color: academyData[academy].goldColor }}>
+                      <h3 className="whitespace-nowrap text-2xl md:text-3xl font-bold leading-tight" style={{ color: academyData[academy].goldColor }}>
                         {academyData[academy].shortName}
                       </h3>
-                      <p className="text-sm text-white font-serif">{academyData[academy].tagline}</p>
+                      <p className="min-h-10 text-sm leading-5 text-white font-serif">{academyData[academy].tagline}</p>
                     </div>
 
                     <div className="flex max-w-[55%] shrink-0 flex-col items-end gap-2 text-right">
                       <div
-                        className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
+                        className="inline-flex max-w-full flex-col self-end px-2 py-1 text-left text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
                           backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
-                        {getComingSoonLabel(academy, featuredYear)}
+                        {getComingSoonLabel(academy, featuredYear)
+                          .split(" - ")
+                          .map((part, index, parts) => (
+                            <span key={part} className="whitespace-nowrap">
+                              {index < parts.length - 1 ? `${part} -` : part}
+                            </span>
+                          ))}
                       </div>
                       <div
                         className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
