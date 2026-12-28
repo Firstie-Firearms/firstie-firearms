@@ -21,7 +21,7 @@ const OG_IMAGE = `${BASE_URL}/opengraph-image`
 // that keeps "Firstie Firearms" from being appended a second time.
 const DEFAULT_TITLE = "Firstie Firearms - Service Academy Commemorative Pistols"
 const DEFAULT_DESCRIPTION =
-  "Made-to-order commemorative pistols for Naval Academy, West Point, and Air Force Academy graduates, featuring class-inspired artwork, custom cases, and lawful FFL delivery."
+  "Made-to-order commemorative pistols for service academy graduates, featuring class-inspired artwork, custom cases, and lawful delivery through a licensed FFL."
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Card } from "@/components/ui/card"
 import type { Academy } from "@/types"
@@ -36,7 +37,7 @@ const academyData = {
   USCGA: {
     name: "Coast Guard Academy",
     shortName: "USCGA",
-    tagline: "Honor, Respect, Devotion to Duty",
+    tagline: "Honor, Respect, Devotion",
     borderColor: "#003366",
     goldColor: "#b99a6a",
   },
@@ -57,10 +58,13 @@ export function MainHero() {
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src="/usna-2027/usna-collection-hero-pistol.jpg"
             alt="Custom commemorative GLOCK pistol for service academy graduation"
-            className="w-full h-full object-cover opacity-30"
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover opacity-30"
           />
         </div>
 
@@ -91,7 +95,7 @@ export function MainHero() {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 className={`flex flex-col gap-3 md:gap-4 md:col-span-2 ${index === 3 ? "md:col-start-2" : ""}`}
               >
-                <h2 className="text-base md:text-lg font-bold tracking-wide text-center" style={{ color: "#b8946a" }}>{academyData[academy].name}</h2>
+                <h2 className="flex items-end justify-center text-base md:text-lg font-bold tracking-wide text-center text-balance md:min-h-14 lg:min-h-0" style={{ color: "#b8946a" }}>{academyData[academy].name}</h2>
 
                 <Link href={academyCollectionHref(academy)} className="block">
                 <Card
@@ -102,7 +106,9 @@ export function MainHero() {
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/90 z-10" />
                   )}
 
-                  <img
+                  <Image
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     src={
                       academy === "USNA"
                         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
@@ -119,33 +125,39 @@ export function MainHero() {
                           ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
                           : academy === "USAFA"
                             ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
-                            : `${academyData[academy].name} commemorative GLOCK pistol`
+                            : `Preview photo of a custom GLOCK pistol \u2014 ${academyData[academy].name} artwork not yet released`
                     }
-                    className="w-full h-full object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
+                    className="object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
                     style={academy === "USAFA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
                   />
 
-                  <div className="absolute bottom-0 left-0 right-0 z-20 flex items-start justify-between gap-3 p-4 md:gap-4 md:p-6">
-                    <div className="flex min-w-0 flex-col gap-2 md:gap-3">
-                      <h3 className="text-2xl md:text-3xl font-bold" style={{ color: academyData[academy].goldColor }}>
+                  <div className="absolute bottom-0 left-0 right-0 z-20 flex flex-col items-start justify-start gap-3 p-4 min-[360px]:flex-row min-[360px]:justify-between md:flex-col md:justify-start lg:flex-row lg:justify-between lg:gap-4 lg:p-6">
+                    <div className="flex min-w-0 flex-col gap-2 lg:gap-3">
+                      <h3 className="whitespace-nowrap text-2xl lg:text-3xl font-bold leading-tight" style={{ color: academyData[academy].goldColor }}>
                         {academyData[academy].shortName}
                       </h3>
-                      <p className="text-sm text-white font-serif">{academyData[academy].tagline}</p>
+                      <p className="min-h-10 text-sm leading-5 text-white font-serif">{academyData[academy].tagline}</p>
                     </div>
 
-                    <div className="flex max-w-[55%] shrink-0 flex-col items-end gap-2 text-right">
+                    <div className="flex max-w-full shrink-0 flex-col items-start gap-2 text-left min-[360px]:max-w-[55%] min-[360px]:items-end min-[360px]:text-right md:max-w-full md:items-start md:text-left lg:max-w-[55%] lg:items-end lg:text-right">
                       <div
-                        className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
+                        className="inline-flex max-w-full flex-col self-start min-[360px]:self-end md:self-start lg:self-end px-2 py-1 text-left text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
                           backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
-                        {getComingSoonLabel(academy, featuredYear)}
+                        {getComingSoonLabel(academy, featuredYear)
+                          .split(" - ")
+                          .map((part, index, parts) => (
+                            <span key={part} className="whitespace-nowrap">
+                              {index < parts.length - 1 ? `${part} -` : part}
+                            </span>
+                          ))}
                       </div>
                       <div
-                        className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
+                        className="inline-block max-w-full self-start min-[360px]:self-end md:self-start lg:self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,

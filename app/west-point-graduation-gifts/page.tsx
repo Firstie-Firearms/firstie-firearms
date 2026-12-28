@@ -5,12 +5,12 @@ import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema"
 const BASE_URL = "https://www.firstiefirearms.com"
 const CANONICAL_URL = `${BASE_URL}/west-point-graduation-gifts`
 
-const TITLE = "United States Military Academy Graduation Gifts | Firstie Firearms"
+const TITLE = "West Point Graduation Gifts by Class Year | Firstie Firearms"
 const DESCRIPTION =
-  "Explore the full collection of made-to-order United States Military Academy commemorative pistols, with class-specific engraving, custom Cerakote, and a two-level presentation case for every graduating class."
+  "West Point graduation gifts by class year: made-to-order USMA commemorative pistols featuring class-inspired artwork and a custom presentation case."
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL_URL },
   openGraph: {
@@ -42,7 +42,6 @@ export default function WestPointGraduationGiftsPage() {
 
   return (
     <>
-      <link rel="canonical" href={CANONICAL_URL} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <AcademyCollectionPage academy="USMA" />
     </>

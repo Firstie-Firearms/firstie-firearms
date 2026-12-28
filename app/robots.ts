@@ -8,8 +8,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Prevent crawling of any internal/test paths if they are ever added
-        disallow: ["/api/", "/_next/"],
+        // /_next/ must stay crawlable: it serves the JS, CSS, fonts, and
+        // optimized images Google needs to render pages.
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

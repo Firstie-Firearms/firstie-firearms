@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { ImageLightbox, useLightboxChromeHidden, type LightboxImage } from "@/components/image-lightbox"
 import { cn } from "@/lib/utils"
@@ -206,7 +207,10 @@ export function ProductPhotoCarousel({ images, accentColor = "#b99a6a", classNam
     el.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" })
   }, [])
 
-  const loopedImages = count > 0 ? [...images, ...images, ...images] : []
+  // A single photo has nothing to loop through; tripling it would show
+  // three identical thumbnails.
+  const shouldLoop = count > 1
+  const loopedImages = shouldLoop ? [...images, ...images, ...images] : images
 
   const openLightbox = useCallback((index: number) => {
     setLightboxIndex(index)
@@ -246,7 +250,7 @@ export function ProductPhotoCarousel({ images, accentColor = "#b99a6a", classNam
         >
           {loopedImages.map((image, loopIndex) => {
             const index = loopIndex % count
-            const isClone = loopIndex < count || loopIndex >= count * 2
+            const isClone = shouldLoop && (loopIndex < count || loopIndex >= count * 2)
             return (
             <button
               key={loopIndex}
@@ -264,12 +268,12 @@ export function ProductPhotoCarousel({ images, accentColor = "#b99a6a", classNam
               )}
               style={{ "--tw-ring-color": accentColor } as React.CSSProperties}
             >
-              <img
+              <Image
                 src={image.thumbnailSrc || image.src}
-                alt={image.alt}
-                loading="lazy"
+                alt={isClone ? "" : image.alt}
+                fill
                 sizes="(max-width: 640px) 42vw, (max-width: 768px) 30vw, (max-width: 1024px) 19vw, 16vw"
-                className="absolute inset-0 h-full w-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                className="object-contain transition-transform duration-200 group-hover:scale-[1.03]"
                 draggable={false}
               />
             </button>
@@ -289,6 +293,7 @@ export function ProductPhotoCarousel({ images, accentColor = "#b99a6a", classNam
             "transition-opacity duration-200",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             "opacity-100 hover:bg-background",
+            !shouldLoop && "hidden",
           )}
           style={{ borderColor: accentColor, "--tw-ring-color": accentColor } as React.CSSProperties}
         >
@@ -307,6 +312,7 @@ export function ProductPhotoCarousel({ images, accentColor = "#b99a6a", classNam
             "transition-opacity duration-200",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             "opacity-100 hover:bg-background",
+            !shouldLoop && "hidden",
           )}
           style={{ borderColor: accentColor, "--tw-ring-color": accentColor } as React.CSSProperties}
         >

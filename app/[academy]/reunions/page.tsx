@@ -21,16 +21,17 @@ export async function generateMetadata({ params }: ReunionsPageProps): Promise<M
   const academyKey = ACADEMY_SLUGS[academy.toLowerCase()]
 
   if (!academyKey) {
-    return { title: "Firstie Firearms" }
+    return { title: { absolute: "Firstie Firearms" } }
   }
 
   const academyName = academyNames[academyKey]
-  const title = `${academyName} Reunions Commemorative Pistol | Firstie Firearms`
+  const shortAcademyName = ACADEMY_PAGE_CONTENT[academyKey].breadcrumbLabel.replace(/^United States /, "")
+  const title = `${shortAcademyName} Reunion Pistol | Firstie Firearms`
   const description = `Get updates on the ${academyName} Reunions commemorative pistol, a made-to-order gift honoring the milestone reunion years of service academy graduates.`
   const canonicalUrl = `${BASE_URL}/${academy.toLowerCase()}/reunions`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
@@ -85,7 +86,6 @@ export default async function ReunionsPage({ params }: ReunionsPageProps) {
 
   return (
     <>
-      <link rel="canonical" href={canonicalUrl} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
