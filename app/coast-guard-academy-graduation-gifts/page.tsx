@@ -5,12 +5,12 @@ import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema"
 const BASE_URL = "https://www.firstiefirearms.com"
 const CANONICAL_URL = `${BASE_URL}/coast-guard-academy-graduation-gifts`
 
-const TITLE = "Coast Guard Academy Graduation Gifts | Firstie Firearms"
+const TITLE = "Coast Guard Academy Graduation Gifts by Class Year | Firstie Firearms"
 const DESCRIPTION =
-  "Explore the full collection of made-to-order USCGA commemorative pistols, with class-specific engraving, custom Cerakote, and a two-level presentation case for every graduating class."
+  "Coast Guard Academy graduation gifts by class year. Get design updates on made-to-order USCGA commemorative pistols for the Classes of 2028 through 2030."
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL_URL },
   openGraph: {

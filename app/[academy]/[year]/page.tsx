@@ -1,10 +1,17 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { AcademyShowcase } from "@/components/academy-showcase"
-import { ACADEMY_SLUGS, academyCollectionHref, classYearLabel, getAcademyClassYears, isAcademyClassYear } from "@/lib/academies"
+import {
+  ACADEMY_SLUGS,
+  academyCollectionHref,
+  classYearLabel,
+  getAcademyClassYears,
+  isAcademyClassYear,
+  isOrderableClass,
+} from "@/lib/academies"
 import { buildBreadcrumbSchema } from "@/lib/breadcrumb-schema"
 import { ACADEMY_PAGE_CONTENT } from "@/lib/academy-page-content"
-import { academyNames } from "@/types"
+import { academyNames, type Academy } from "@/types"
 
 const BASE_URL = "https://www.firstiefirearms.com"
 
@@ -14,9 +21,15 @@ interface AcademyPageProps {
 
 // Per-page SEO copy — unique titles and descriptions for each academy/year combo.
 function getPageSeo(academyKey: string, year: string): { title: string; description: string; h1: string } {
+  // Title status follows the shared availability helper, so an edition's
+  // title switches from "Design Updates" automatically once it is orderable.
+  const title = isOrderableClass(academyKey as Academy, year)
+    ? `${academyKey} Class of ${year} Commemorative Pistol | Firstie Firearms`
+    : `${academyKey} Class of ${year} Design Updates | Firstie Firearms`
+
   if (academyKey === "USNA" && year === "2027") {
     return {
-      title: "USNA Class of 2027 Graduation Gift | Firstie Firearms",
+      title,
       description:
         "Discover the made-to-order USNA Class of 2027 commemorative GLOCK 19X V, featuring class-inspired engraving, custom Cerakote, and a two-level presentation case.",
       h1: "USNA Class of 2027 Commemorative GLOCK 19X V",
@@ -24,26 +37,25 @@ function getPageSeo(academyKey: string, year: string): { title: string; descript
   }
   if (academyKey === "USMA" && year === "2027") {
     return {
-      title: "United States Military Academy Class of 2027 Graduation Gift | Firstie Firearms",
+      title,
       description:
-        "Discover the made-to-order United States Military Academy Class of 2027 commemorative GLOCK 19X V, a commissioning gift inspired by the traditions of the Long Gray Line.",
+        "Discover the made-to-order USMA Class of 2027 commemorative GLOCK 19X V, a West Point graduation gift inspired by the traditions of the Long Gray Line.",
       h1: "United States Military Academy Class of 2027 Commemorative GLOCK 19X V",
     }
   }
   if (academyKey === "USAFA" && year === "2027") {
     return {
-      title: "USAFA Class of 2027 Graduation Gift | Firstie Firearms",
+      title,
       description:
-        "Discover the made-to-order USAFA Class of 2027 commemorative GLOCK 19X V, a commissioning gift inspired by Air Force Academy traditions.",
+        "Discover the made-to-order USAFA Class of 2027 commemorative GLOCK 19X V, a graduation and commissioning gift inspired by Air Force Academy traditions.",
       h1: "USAFA Class of 2027 Commemorative GLOCK 19X V",
     }
   }
-  // Generic fallback for future class years
   const label = classYearLabel(year)
   const academyName = academyNames[academyKey as keyof typeof academyNames] ?? academyKey
   return {
-    title: `${academyName} ${label} Graduation Gift | Firstie Firearms`,
-    description: `Get updates on the ${academyName} ${label} commemorative pistol, a made-to-order commissioning gift for service academy graduates.`,
+    title,
+    description: `Get design and release updates for the ${academyName} Class of ${year} commemorative pistol, a made-to-order graduation gift.`,
     h1: `${academyName} ${label} Commemorative Pistol`,
   }
 }
@@ -59,14 +71,14 @@ export async function generateMetadata({ params }: AcademyPageProps): Promise<Me
   const academyKey = ACADEMY_SLUGS[academy.toLowerCase()]
 
   if (!academyKey || !isAcademyClassYear(academyKey, year)) {
-    return { title: "Firstie Firearms" }
+    return { title: { absolute: "Firstie Firearms" } }
   }
 
   const { title, description } = getPageSeo(academyKey, year)
   const canonicalUrl = `${BASE_URL}/${academy.toLowerCase()}/${year}`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: canonicalUrl },
     openGraph: {

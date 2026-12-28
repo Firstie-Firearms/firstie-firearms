@@ -4,9 +4,9 @@ import { MainHero } from "@/components/main-hero"
 // Exact strings requested for the Google search-result appearance. `title`
 // uses `absolute` so the root layout's "%s | Firstie Firearms" template is
 // NOT applied here — otherwise "Firstie Firearms" would be appended twice.
-const HOME_TITLE = "Service Academy Graduation Gifts | Firstie Firearms"
+const HOME_TITLE = "Service Academy Graduation Gifts & Commemorative Pistols | Firstie Firearms"
 const HOME_DESCRIPTION =
-  "Commemorative pistols for Naval Academy, West Point, and Air Force Academy graduates, featuring class-specific artwork and custom presentation cases."
+  "Made-to-order commemorative pistols for Naval Academy, West Point, Air Force, Coast Guard, and Merchant Marine Academy graduates, with class-specific artwork."
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },

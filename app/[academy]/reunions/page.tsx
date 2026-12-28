@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ReunionsPageProps): Promise<M
   const academyKey = ACADEMY_SLUGS[academy.toLowerCase()]
 
   if (!academyKey) {
-    return { title: "Firstie Firearms" }
+    return { title: { absolute: "Firstie Firearms" } }
   }
 
   const academyName = academyNames[academyKey]
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: ReunionsPageProps): Promise<M
   const canonicalUrl = `${BASE_URL}/${academy.toLowerCase()}/reunions`
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: canonicalUrl },
     openGraph: {

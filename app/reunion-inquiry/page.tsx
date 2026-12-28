@@ -3,7 +3,7 @@ import { ReunionInquiryForm } from "@/components/reunion-inquiry-form"
 import type { Academy } from "@/types"
 
 export const metadata: Metadata = {
-  title: "Reunion Inquiry | Firstie Firearms",
+  title: { absolute: "Reunion Inquiry | Firstie Firearms" },
   description: "Contact Firstie Firearms about a limited commemorative service academy reunion edition.",
 }
 
