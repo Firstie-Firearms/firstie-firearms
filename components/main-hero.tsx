@@ -131,27 +131,27 @@ export function MainHero() {
                     style={academy === "USAFA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
                   />
 
-                  <div className="absolute bottom-0 left-0 right-0 z-20 flex flex-col-reverse gap-3 p-4 md:p-6">
-                    <div className="flex min-w-0 flex-col gap-2">
-                      <h3 className="whitespace-nowrap text-2xl leading-8 xl:text-3xl xl:leading-9 font-bold" style={{ color: academyData[academy].goldColor }}>
+                  <div className="absolute bottom-0 left-0 right-0 z-20 flex items-start justify-between gap-3 p-4 md:gap-4 md:p-6">
+                    <div className="flex min-w-0 flex-col gap-2 md:gap-3">
+                      <h3 className="text-2xl md:text-3xl font-bold" style={{ color: academyData[academy].goldColor }}>
                         {academyData[academy].shortName}
                       </h3>
-                      <p className="whitespace-nowrap text-sm leading-5 text-white font-serif">{academyData[academy].tagline}</p>
+                      <p className="text-sm text-white font-serif">{academyData[academy].tagline}</p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-end gap-2">
+                    <div className="flex max-w-[55%] shrink-0 flex-col items-end gap-2 text-right">
                       <div
-                        className="inline-block whitespace-nowrap px-1.5 py-1 text-xs font-mono border rounded"
+                        className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
                           backgroundColor: "rgba(0, 0, 0, 0.72)",
                         }}
                       >
-                        {getComingSoonLabel(academy, featuredYear).replace(/ (?=')/g, "\u00a0")}
+                        {getComingSoonLabel(academy, featuredYear)}
                       </div>
                       <div
-                        className="inline-block whitespace-nowrap px-1.5 py-1 text-xs font-mono border rounded"
+                        className="inline-block max-w-full self-end break-words px-3 py-1 text-right text-xs font-mono border rounded"
                         style={{
                           borderColor: academyData[academy].goldColor,
                           color: academyData[academy].goldColor,
