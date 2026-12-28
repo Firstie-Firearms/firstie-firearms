@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Card } from "@/components/ui/card"
 import type { Academy } from "@/types"
@@ -57,10 +58,13 @@ export function MainHero() {
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img
+          <Image
             src="/usna-2027/usna-collection-hero-pistol.jpg"
             alt="Custom commemorative GLOCK pistol for service academy graduation"
-            className="w-full h-full object-cover opacity-30"
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover opacity-30"
           />
         </div>
 
@@ -102,7 +106,9 @@ export function MainHero() {
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/90 z-10" />
                   )}
 
-                  <img
+                  <Image
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     src={
                       academy === "USNA"
                         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
@@ -119,9 +125,9 @@ export function MainHero() {
                           ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
                           : academy === "USAFA"
                             ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
-                            : `${academyData[academy].name} commemorative GLOCK pistol`
+                            : `Preview photo of a custom GLOCK pistol \u2014 ${academyData[academy].name} artwork not yet released`
                     }
-                    className="w-full h-full object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
+                    className="object-cover scale-[1.12] group-hover:scale-[1.18] transition-transform duration-500"
                     style={academy === "USAFA" && grayedOut ? { filter: "grayscale(100%) brightness(0.5)" } : undefined}
                   />
 

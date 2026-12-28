@@ -151,7 +151,6 @@ export default async function AcademyPage({ params }: AcademyPageProps) {
 
   return (
     <>
-      <link rel="canonical" href={canonicalUrl} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

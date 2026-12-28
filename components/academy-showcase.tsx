@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { Target, Crosshair, Shield, Gauge, Flame, Briefcase } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { ReleaseNotificationRibbonButton } from "@/components/release-notification-button"
@@ -397,36 +398,19 @@ function getProductPhotos(academy: Academy, classYear: string): ProductPhoto[] {
     return USAFA_2027_PHOTOS
   }
 
+  // No photography exists yet for this edition, so show a single honestly
+  // labeled preview instead of repeating the same placeholder photo under
+  // many different descriptions. Add real photos above when available.
   const shortName = academyConfig[academy].shortName
-  const views = [
-    "complete left side profile",
-    "complete right side profile",
-    "slide top engraving detail",
-    "left grip panel engraving detail",
-    "right grip panel engraving detail",
-    "front sight and barrel detail",
-    "rear tritium night sight detail",
-    "trigger and DAT trigger shoe detail",
-    "magwell and controls detail",
-    "Cerakote finish close-up",
-    "muzzle and rifling detail",
-    "presentation case closed, exterior",
-    "presentation case open with pistol and magazines",
-    "class crest engraving detail",
-    "full set with case, magazines, and documentation",
+  return [
+    {
+      src: PLACEHOLDER_PISTOL_SRC,
+      alt: `Preview photo of a custom GLOCK pistol \u2014 ${shortName} ${classYear} edition artwork not yet released`,
+    },
   ]
-
-  return views.map((view) => {
-    const query = encodeURIComponent(
-      `custom engraved GLOCK 19X V pistol ${shortName} ${classYear} commemorative, ${view}`,
-    )
-    return {
-      src: `/custom-glock-pistol-.jpg?height=1400&width=2000&query=${query}`,
-      thumbnailSrc: `/custom-glock-pistol-.jpg?height=500&width=700&query=${query}`,
-      alt: `${shortName} ${classYear} commemorative GLOCK 19X V \u2014 ${view}`,
-    }
-  })
 }
+
+const PLACEHOLDER_PISTOL_SRC = "/custom-glock-pistol-.jpg"
 
 function ClassDesignCopy({ classYear, pageTitle, gold }: { classYear: string; pageTitle?: string; gold: string }) {
   const buildingDesignBoard = !pageTitle && classYear === "Class of 2028"
@@ -479,7 +463,7 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
         : null
   const heroImageSrc = isUsna2027Hero
     ? "/usna-2027/usna-collection-hero-pistol.jpg"
-    : `/custom-glock-pistol-.jpg?height=800&width=1600&query=custom glock pistol ${academy} military academy on tactical background`
+    : PLACEHOLDER_PISTOL_SRC
 
   return (
     <div className="min-h-screen pt-20" style={{ "--academy-color": config.color, "--gold-color": config.gold } as any}>
@@ -628,10 +612,17 @@ export function AcademyShowcase({ academy, classYear = "Class of 2027", h1, page
                 <source src={heroVideoSrc} type="video/mp4" />
               </video>
             ) : (
-              <img
+              <Image
                 src={heroImageSrc || "/placeholder.svg"}
-                alt={`${config.shortName} commemorative GLOCK pistol for graduation`}
-                className="absolute inset-0 w-full h-full object-cover opacity-40"
+                alt={
+                  heroImageSrc === PLACEHOLDER_PISTOL_SRC
+                    ? `Preview photo of a custom GLOCK pistol \u2014 ${config.shortName} ${classYear} edition artwork not yet released`
+                    : `${config.shortName} commemorative GLOCK pistol for graduation`
+                }
+                fill
+                preload
+                sizes="100vw"
+                className="object-cover opacity-40"
                 style={heroImageGrayedOut ? { filter: "grayscale(100%) brightness(0.6)" } : undefined}
               />
             )}

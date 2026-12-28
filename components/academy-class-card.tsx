@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { isPreviewImageGrayedOut } from "@/lib/academies"
@@ -20,13 +21,12 @@ export function AcademyClassCard({ item }: { item: AcademyClassCollectionItem })
   const content = (
     <Card className="relative h-full overflow-hidden border-2 border-border transition-colors duration-300 group-hover:border-[--gold] py-0" style={{ "--gold": GOLD } as React.CSSProperties}>
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
-        <img
+        <Image
           src={item.image || "/placeholder.svg"}
           alt={item.imageAlt}
-          loading="lazy"
-          width={1200}
-          height={900}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
           style={grayedOut ? { filter: "grayscale(100%) brightness(0.6)" } : undefined}
         />
         <div className="absolute top-3 left-3 z-10 flex flex-col items-start gap-1.5">

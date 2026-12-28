@@ -42,7 +42,6 @@ export default function CoastGuardAcademyGraduationGiftsPage() {
 
   return (
     <>
-      <link rel="canonical" href={CANONICAL_URL} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <AcademyCollectionPage academy="USCGA" />
     </>

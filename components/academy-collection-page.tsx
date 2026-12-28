@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Image from "next/image"
 import type { Academy } from "@/types"
 import { academyNames } from "@/types"
 import { ALL_ACADEMIES, CURRENT_AVAILABLE_YEAR, academyCollectionHref, isClassAvailable } from "@/lib/academies"
@@ -50,13 +51,17 @@ export function AcademyCollectionPage({ academy }: { academy: Academy }) {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 z-0">
-          <img
-            src={
-              content.heroImageSrc ||
-              `/custom-glock-pistol-.jpg?height=800&width=1600&query=${encodeURIComponent(content.heroImageQuery)}`
+          <Image
+            src={content.heroImageSrc || "/custom-glock-pistol-.jpg"}
+            alt={
+              content.heroImageSrc
+                ? `${academyName} commemorative GLOCK pistol collection`
+                : `Preview photo of a custom GLOCK pistol \u2014 ${academyName} artwork not yet released`
             }
-            alt={`${academyName} commemorative GLOCK pistol collection`}
-            className="h-full w-full object-cover opacity-30"
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover opacity-30"
             style={available ? undefined : { filter: "grayscale(100%) brightness(0.6)" }}
           />
         </div>

@@ -86,7 +86,6 @@ export default async function ReunionsPage({ params }: ReunionsPageProps) {
 
   return (
     <>
-      <link rel="canonical" href={canonicalUrl} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
