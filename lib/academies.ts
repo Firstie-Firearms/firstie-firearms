@@ -5,6 +5,8 @@ export const ACADEMY_SLUGS: Record<string, Academy> = {
   usna: "USNA",
   usma: "USMA",
   usafa: "USAFA",
+  uscga: "USCGA",
+  usmma: "USMMA",
 }
 
 // Map Academy keys to URL slugs
@@ -12,10 +14,39 @@ export const ACADEMY_TO_SLUG: Record<Academy, string> = {
   USNA: "usna",
   USMA: "usma",
   USAFA: "usafa",
+  USCGA: "uscga",
+  USMMA: "usmma",
 }
 
-// Valid class year segments used in routes
+// Display order for every academy across the site (nav, homepage, cross-links).
+export const ALL_ACADEMIES: Academy[] = ["USNA", "USMA", "USAFA", "USCGA", "USMMA"]
+
+// Valid class year segments used in routes (union across all academies)
 export const CLASS_YEARS = ["2027", "2028", "2029", "2030"]
+
+// Class years offered per academy. The Coast Guard and Merchant Marine
+// academies begin with the Class of 2028.
+export const ACADEMY_CLASS_YEARS: Record<Academy, string[]> = {
+  USNA: CLASS_YEARS,
+  USMA: CLASS_YEARS,
+  USAFA: CLASS_YEARS,
+  USCGA: ["2028", "2029", "2030"],
+  USMMA: ["2028", "2029", "2030"],
+}
+
+export function getAcademyClassYears(academy: Academy) {
+  return ACADEMY_CLASS_YEARS[academy]
+}
+
+export function isAcademyClassYear(academy: Academy, year: string) {
+  return ACADEMY_CLASS_YEARS[academy].includes(year)
+}
+
+/** First (earliest) class year offered for an academy — used for homepage tags. */
+export function getFeaturedClassYear(academy: Academy) {
+  const years = ACADEMY_CLASS_YEARS[academy]
+  return years.includes(CURRENT_AVAILABLE_YEAR) ? CURRENT_AVAILABLE_YEAR : years[0]
+}
 
 export function classYearLabel(year: string) {
   return `Class of ${year}`
@@ -29,6 +60,8 @@ export const ACADEMY_COLLECTION_SLUGS: Record<Academy, string> = {
   USNA: "naval-academy-graduation-gifts",
   USMA: "west-point-graduation-gifts",
   USAFA: "air-force-academy-graduation-gifts",
+  USCGA: "coast-guard-academy-graduation-gifts",
+  USMMA: "merchant-marine-academy-graduation-gifts",
 }
 
 // Map collection-page URL slugs back to Academy keys.
@@ -80,8 +113,9 @@ export function isPreviewImageGrayedOut(academy: Academy, year: string) {
  * price, "AVAILABLE NOW" tag). The Class of 2027 is orderable for every
  * academy; later classes remain coming-soon.
  */
-export function isOrderableClass(_academy: Academy, year: string) {
-  return year.replace(/\D/g, "") === "2027"
+export function isOrderableClass(academy: Academy, year: string) {
+  const normalized = year.replace(/\D/g, "")
+  return normalized === "2027" && isAcademyClassYear(academy, normalized)
 }
 
 /**
@@ -90,7 +124,7 @@ export function isOrderableClass(_academy: Academy, year: string) {
  * but Classes of 2028, 2029, and 2030 release in August.
  */
 function getComingSoonMonth(academy: Academy, yearNum: number) {
-  if (academy === "USNA") return "AUGUST"
+  if (academy === "USNA" || academy === "USCGA" || academy === "USMMA") return "AUGUST"
   return yearNum === 2027 ? "DECEMBER" : "AUGUST"
 }
 

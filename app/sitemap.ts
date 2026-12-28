@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next"
-import { ACADEMY_COLLECTION_SLUGS, ACADEMY_SLUGS, CLASS_YEARS } from "@/lib/academies"
+import { ACADEMY_COLLECTION_SLUGS, ACADEMY_SLUGS, getAcademyClassYears } from "@/lib/academies"
 
 const BASE_URL = "https://www.firstiefirearms.com"
 
@@ -35,8 +35,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
-  const academyRoutes: MetadataRoute.Sitemap = Object.keys(ACADEMY_SLUGS).flatMap((slug) =>
-    CLASS_YEARS.map((year) => ({
+  const academyRoutes: MetadataRoute.Sitemap = Object.entries(ACADEMY_SLUGS).flatMap(([slug, academyKey]) =>
+    getAcademyClassYears(academyKey).map((year) => ({
       url: `${BASE_URL}/${slug}/${year}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,

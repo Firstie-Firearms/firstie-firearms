@@ -212,4 +212,110 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
       },
     ],
   },
+  USCGA: {
+    breadcrumbLabel: "Coast Guard Academy",
+    heroHeading: "Commemorative Pistols for the Classes of the Coast Guard Academy",
+    heroParagraphs: [
+      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Coast Guard Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
+      "This page is the permanent home for the Coast Guard Academy collection. Beginning with the Class of 2028, each new class will appear here alongside the classes that came before it, making this the lasting reference point for every USCGA edition Firstie Firearms releases.",
+    ],
+    heroImageQuery: "custom engraved GLOCK 19X V pistol USCGA Coast Guard Academy commemorative on dark tactical background",
+    collectionHeading: "Coast Guard Academy Class Collection",
+    whyHeading: "Designed to Mark the Transition from Cadet to Officer",
+    whyParagraphs: [
+      "Graduation and commissioning from the United States Coast Guard Academy in New London mark the end of four demanding years and the beginning of service as an officer in the United States Coast Guard. The Firstie Firearms Coast Guard Academy Collection is built to honor that moment with a piece worthy of a service devoted to protecting lives, waterways, and the nation's shores.",
+      "Each class receives a design created specifically for its own identity and place in Academy history. The engraving, finishes, colors, and presentation are developed together so the finished piece reflects both the maritime traditions of the Academy and the class it was built to honor. Every edition is meant to preserve one class and one commissioning, rather than offering a single design to every graduate.",
+    ],
+    craftsmanshipHeading: "Every Detail Chosen With Purpose",
+    craftsmanshipParagraphs: [
+      "Each commemorative piece begins as a new GLOCK 19X V and is transformed through deep, multi-layer laser engraving, hand finishing, and carefully selected Cerakote finishes. Every color is chosen to complement the artwork while reflecting the character and seagoing heritage of the Coast Guard.",
+      "The presentation case receives the same attention. Each case is detailed specifically for the Coast Guard Academy Collection, with elements chosen to reinforce the history and traditions of the Academy. The firearm, finishes, engraving, and case are designed as one complete presentation to honor the graduating and commissioning recipient.",
+    ],
+    whoHeading: "Built to Honor the Achievement—and Carry It Forward",
+    whoParagraphs: [
+      "The Coast Guard Academy Collection is created for graduating cadets, families celebrating commissioning, and alumni seeking a lasting connection to their own class. Each piece is designed to be both functional and commemorative—ready for the range today and, with proper care, passed forward for generations.",
+      "Because each edition belongs to a specific graduating class, it carries a meaning a general Academy keepsake cannot. It represents the recipient's own class, their years in New London, and their place among the officers who stand the watch before and after them.",
+    ],
+    faqHeading: "Coast Guard Academy Collection FAQ",
+    faqs: [
+      {
+        question: "What classes are planned for the Coast Guard Academy collection?",
+        answer:
+          "The Coast Guard Academy collection begins with the Classes of 2028, 2029, and 2030. Each class's page is linked from the collection above, and you can sign up on any class page to be notified when it is released.",
+      },
+      {
+        question: "Are the designs different for each graduating class?",
+        answer:
+          "Yes. Each class's pistol is intended to be engraved with artwork and symbols specific to that class, rather than a single design shared across all USCGA graduates.",
+      },
+      {
+        question: "How do I get notified when a Coast Guard Academy class is released?",
+        answer:
+          "Open the page for your class year and use the release notification sign-up. You will receive an email as soon as that class is available to order.",
+      },
+      {
+        question: "Will additional Coast Guard Academy classes be added to this page?",
+        answer:
+          "Yes. Future classes are added directly to this collection page rather than requiring a separate page, so this remains the permanent place to find every USCGA edition.",
+      },
+      {
+        question: "Does Firstie Firearms ship the pistol directly to my home?",
+        answer:
+          "No. As with every Firstie Firearms product, the completed pistol ships to a licensed gun dealer (FFL) of your choosing, who completes the transfer to you in compliance with federal and state law.",
+      },
+    ],
+  },
+  USMMA: {
+    breadcrumbLabel: "Merchant Marine Academy",
+    heroHeading: "Commemorative Pistols for the Classes of the Merchant Marine Academy",
+    heroParagraphs: [
+      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Merchant Marine Academy at Kings Point, with each class receiving its own class-specific engraving, finish, and presentation case.",
+      "This page is the permanent home for the Merchant Marine Academy collection. Beginning with the Class of 2028, each new class will appear here alongside the classes that came before it, making this the lasting reference point for every USMMA edition Firstie Firearms releases.",
+    ],
+    heroImageQuery: "custom engraved GLOCK 19X V pistol USMMA Merchant Marine Academy commemorative on dark tactical background",
+    collectionHeading: "Merchant Marine Academy Class Collection",
+    whyHeading: "Designed to Mark the Transition from Midshipman to Officer",
+    whyParagraphs: [
+      "Graduation from the United States Merchant Marine Academy at Kings Point marks the end of four demanding years—including time at sea—and the beginning of a career as a licensed officer in the merchant marine, the armed forces, or the maritime industry. The Firstie Firearms Merchant Marine Academy Collection is built to honor that transition with a piece worthy of the accomplishment.",
+      "Each class receives a design created specifically for its own place in Kings Point history. The engraving, finishes, colors, and presentation are considered together so the finished piece reflects both the traditions of the Academy and the identity of the class it represents, marking one class and one extraordinary milestone.",
+    ],
+    craftsmanshipHeading: "Every Detail Chosen With Purpose",
+    craftsmanshipParagraphs: [
+      "Each commemorative piece begins as a new GLOCK 19X V and is transformed through deep, multi-layer laser engraving, hand finishing, and carefully selected Cerakote finishes. Every color is hand selected to complement the artwork and reflect the seafaring heritage and traditions of Kings Point.",
+      "The presentation case is developed with the same intent. Each case is detailed specifically for the Merchant Marine Academy Collection, with elements chosen to reinforce the history and significance of the Academy. From the pistol to its case, every element is considered as part of a single presentation built to honor the person receiving it.",
+    ],
+    whoHeading: "Built to Honor the Achievement—and Carry It Forward",
+    whoParagraphs: [
+      "The Merchant Marine Academy Collection is created for graduating midshipmen, families celebrating graduation, and alumni who want a lasting connection to their own class. Each piece is intended to be both commemorative and functional: a firearm that can be enjoyed at the range today and, with proper care, passed forward as a reminder of what it represents.",
+      "Because every edition is tied to a specific graduating class, the collection offers something more personal than a general Kings Point keepsake. It marks the recipient's own class, their years at the Academy and at sea, and their place among the generations of Kings Pointers who came before them.",
+    ],
+    faqHeading: "Merchant Marine Academy Collection FAQ",
+    faqs: [
+      {
+        question: "What classes are planned for the Merchant Marine Academy collection?",
+        answer:
+          "The Merchant Marine Academy collection begins with the Classes of 2028, 2029, and 2030. Each class's page is linked from the collection above, and you can sign up on any class page to be notified when it is released.",
+      },
+      {
+        question: "Are the designs different for each graduating class?",
+        answer:
+          "Yes. Each class's pistol is intended to be engraved with artwork and symbols specific to that class, rather than a single design shared across all USMMA graduates.",
+      },
+      {
+        question: "How do I get notified when a Merchant Marine Academy class is released?",
+        answer:
+          "Open the page for your class year and use the release notification sign-up. You will receive an email as soon as that class is available to order.",
+      },
+      {
+        question: "Will additional Merchant Marine Academy classes be added to this page?",
+        answer:
+          "Yes. Future classes are added directly to this collection page rather than requiring a separate page, so this remains the permanent place to find every USMMA edition.",
+      },
+      {
+        question: "Does Firstie Firearms ship the pistol directly to my home?",
+        answer:
+          "No. As with every Firstie Firearms product, the completed pistol ships to a licensed gun dealer (FFL) of your choosing, who completes the transfer to you in compliance with federal and state law.",
+      },
+    ],
+  },
 }

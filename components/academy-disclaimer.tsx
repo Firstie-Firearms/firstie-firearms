@@ -7,6 +7,10 @@ const DISCLAIMER_COPY: Record<Academy, string> = {
     "Firstie Firearms is a private, independent company founded by academy graduates. This private organization is a non-federal entity and not an official activity of the United States Military Academy. It is not endorsed, recommended, or favored by the United States government. These products are not official products of the United States Military Academy. The views and opinions expressed do not necessarily state or reflect those of the United States Military Academy, Department of the Army, or Department of War.",
   USAFA:
     "Firstie Firearms is a private, independent company founded by academy graduates. These products are not official products of the United States Air Force Academy and are not endorsed by the Academy or the Department of the Air Force. This is a private organization. It is not a part of the Department of War or any of its components and it has no governmental status. The views and opinions expressed do not necessarily state or reflect those of the United States Air Force Academy or the Department of War.",
+  USCGA:
+    "Firstie Firearms is a private, independent company founded by academy graduates. This private organization is a non-federal entity and not an official activity of the United States Coast Guard Academy. It is not endorsed, recommended, or favored by the United States government. These products are not official products of the United States Coast Guard Academy. The views and opinions expressed do not necessarily state or reflect those of the United States Coast Guard Academy, the United States Coast Guard, or the Department of Homeland Security.",
+  USMMA:
+    "Firstie Firearms is a private, independent company founded by academy graduates. This private organization is a non-federal entity and not an official activity of the United States Merchant Marine Academy. It is not endorsed, recommended, or favored by the United States government. These products are not official products of the United States Merchant Marine Academy. The views and opinions expressed do not necessarily state or reflect those of the United States Merchant Marine Academy, the Maritime Administration, or the Department of Transportation.",
 }
 
 export function AcademyDisclaimer({ academy }: { academy: Academy }) {
@@ -14,6 +18,8 @@ export function AcademyDisclaimer({ academy }: { academy: Academy }) {
     USNA: "United States Naval Academy",
     USMA: "United States Military Academy",
     USAFA: "United States Air Force Academy",
+  USCGA: "United States Coast Guard Academy",
+  USMMA: "United States Merchant Marine Academy",
   }[academy]
 
   return (

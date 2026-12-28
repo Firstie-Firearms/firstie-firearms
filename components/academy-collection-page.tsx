@@ -1,7 +1,7 @@
 import Link from "next/link"
 import type { Academy } from "@/types"
 import { academyNames } from "@/types"
-import { CURRENT_AVAILABLE_YEAR, academyCollectionHref, isClassAvailable } from "@/lib/academies"
+import { ALL_ACADEMIES, CURRENT_AVAILABLE_YEAR, academyCollectionHref, isClassAvailable } from "@/lib/academies"
 import { getAcademyClasses } from "@/lib/academy-collections"
 import { ACADEMY_PAGE_CONTENT } from "@/lib/academy-page-content"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
@@ -10,11 +10,12 @@ import { AcademyFaqSection } from "@/components/academy-faq-section"
 import { AcademyDisclaimer } from "@/components/academy-disclaimer"
 
 const GOLD = "#b8946a"
-const ALL_ACADEMIES: Academy[] = ["USNA", "USMA", "USAFA"]
 const SHORT_ACADEMY_NAMES: Record<Academy, string> = {
   USNA: "Naval Academy",
   USMA: "Military Academy",
   USAFA: "Air Force Academy",
+  USCGA: "Coast Guard Academy",
+  USMMA: "Merchant Marine Academy",
 }
 
 /**
