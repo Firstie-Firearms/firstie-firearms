@@ -95,7 +95,7 @@ export function MainHero() {
                 transition={{ duration: 0.6, delay: index * 0.2 }}
                 className={`flex flex-col gap-3 md:gap-4 md:col-span-2 ${index === 3 ? "md:col-start-2" : ""}`}
               >
-                <h2 className="text-base md:text-lg font-bold tracking-wide text-center" style={{ color: "#b8946a" }}>{academyData[academy].name}</h2>
+                <h2 className="flex items-end justify-center text-base md:text-lg font-bold tracking-wide text-center text-balance md:min-h-14 lg:min-h-0" style={{ color: "#b8946a" }}>{academyData[academy].name}</h2>
 
                 <Link href={academyCollectionHref(academy)} className="block">
                 <Card
