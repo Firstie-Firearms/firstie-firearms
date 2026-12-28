@@ -39,10 +39,10 @@ export interface AcademyPageContent {
 export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   USNA: {
     breadcrumbLabel: "Naval Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the Naval Academy",
+    heroHeading: "Naval Academy Graduation Gifts",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Naval Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
-      "This page is the permanent home for the Naval Academy collection. As new classes are added, they will appear here alongside the classes that came before them, so this is always the place to see every Naval Academy edition Firstie Firearms has released.",
+      "Firstie Firearms builds made-to-order commemorative pistols for midshipmen graduating from the United States Naval Academy, with each class receiving its own engraving, finish, and presentation case.",
+      "For four years in Annapolis, a class shares one crest, one motto, and one set of traditions before commissioning into the Navy or Marine Corps. The USNA Class of 2027 edition carries those class-specific symbols into the artwork, so the finished piece belongs to one class rather than to the Naval Academy in general.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USNA Naval Academy commemorative on dark tactical background",
     heroImageSrc: "/usna-2027/usna-collection-hero-pistol.jpg",
@@ -98,10 +98,10 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   },
   USMA: {
     breadcrumbLabel: "United States Military Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the Military Academy",
+    heroHeading: "West Point Graduation Gifts",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Military Academy at West Point, with each class receiving its own class-specific engraving, finish, and presentation case.",
-      "This page is the permanent home for the West Point collection. As new classes are added over time, they will appear here alongside the classes before them, making this the lasting reference point for every West Point edition Firstie Firearms releases.",
+      "Firstie Firearms builds made-to-order commemorative pistols for cadets graduating from the United States Military Academy at West Point, with each class receiving its own engraving, finish, and presentation case.",
+      "Every USMA class takes its own place in the Long Gray Line when its cadets commission into the Army. The Class of 2027 edition is designed around that class's identity, with finishes drawn from the military character of West Point rather than a single design repeated for every graduate.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USMA West Point commemorative on dark tactical background",
     collectionHeading: "Military Academy Class Collection",
@@ -156,10 +156,10 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   },
   USAFA: {
     breadcrumbLabel: "Air Force Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the Air Force Academy",
+    heroHeading: "Air Force Academy Graduation Gifts",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Air Force Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
-      "This page is the permanent home for the Air Force Academy collection. As new classes are added over time, they will appear here alongside every class before them, making this the lasting reference point for every USAFA edition Firstie Firearms releases.",
+      "Firstie Firearms builds made-to-order commemorative pistols for cadets graduating from the United States Air Force Academy, with each class receiving its own engraving, finish, and presentation case.",
+      "USAFA graduates commission into the Air Force or the Space Force and join the Long Blue Line. The Class of 2027 edition reflects the heritage of both services, with artwork and colors chosen for that class instead of a generic Academy design.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USAFA Air Force Academy commemorative on dark tactical background",
     collectionHeading: "Air Force Academy Class Collection",
@@ -214,10 +214,10 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   },
   USCGA: {
     breadcrumbLabel: "Coast Guard Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the Coast Guard Academy",
+    heroHeading: "Coast Guard Academy Graduation Gifts",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Coast Guard Academy, with each class receiving its own class-specific engraving, finish, and presentation case.",
-      "This page is the permanent home for the Coast Guard Academy collection. Beginning with the Class of 2028, each new class will appear here alongside the classes that came before it, making this the lasting reference point for every USCGA edition Firstie Firearms releases.",
+      "Firstie Firearms builds made-to-order commemorative pistols for cadets graduating from the United States Coast Guard Academy, with each class receiving its own engraving, finish, and presentation case.",
+      "USCGA cadets spend four years in New London before commissioning into a service devoted to protecting lives, waterways, and the nation's shores. The first editions, for the Classes of 2028, 2029, and 2030, are being designed with members of each class, and you can sign up on any class page to be notified when it is released.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USCGA Coast Guard Academy commemorative on dark tactical background",
     collectionHeading: "Coast Guard Academy Class Collection",
@@ -267,10 +267,10 @@ export const ACADEMY_PAGE_CONTENT: Record<Academy, AcademyPageContent> = {
   },
   USMMA: {
     breadcrumbLabel: "Merchant Marine Academy",
-    heroHeading: "Commemorative Pistols for the Classes of the Merchant Marine Academy",
+    heroHeading: "Merchant Marine Academy Graduation Gifts",
     heroParagraphs: [
-      "Firstie Firearms builds made-to-order commemorative pistols for graduates of the Merchant Marine Academy at Kings Point, with each class receiving its own class-specific engraving, finish, and presentation case.",
-      "This page is the permanent home for the Merchant Marine Academy collection. Beginning with the Class of 2028, each new class will appear here alongside the classes that came before it, making this the lasting reference point for every USMMA edition Firstie Firearms releases.",
+      "Firstie Firearms builds made-to-order commemorative pistols for midshipmen graduating from the United States Merchant Marine Academy at Kings Point, with each class receiving its own engraving, finish, and presentation case.",
+      "A USMMA education includes time at sea, and graduates go on to serve as licensed officers in the merchant marine, the armed forces, and the wider maritime service. The Classes of 2028, 2029, and 2030 are the first USMMA editions, each designed in collaboration with its own class.",
     ],
     heroImageQuery: "custom engraved GLOCK 19X V pistol USMMA Merchant Marine Academy commemorative on dark tactical background",
     collectionHeading: "Merchant Marine Academy Class Collection",
