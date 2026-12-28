@@ -132,11 +132,11 @@ export function MainHero() {
                   />
 
                   <div className="absolute bottom-0 left-0 right-0 z-20 flex items-start justify-between gap-3 p-4 md:gap-4 md:p-6">
-                    <div className="flex min-w-0 flex-col gap-2 md:gap-3">
-                      <h3 className="text-2xl md:text-3xl font-bold" style={{ color: academyData[academy].goldColor }}>
+                    <div className="flex min-w-0 flex-1 flex-col gap-2 md:gap-3">
+                      <h3 className="whitespace-nowrap text-2xl leading-8 xl:text-3xl xl:leading-9 font-bold" style={{ color: academyData[academy].goldColor }}>
                         {academyData[academy].shortName}
                       </h3>
-                      <p className="text-sm text-white font-serif">{academyData[academy].tagline}</p>
+                      <p className="min-h-10 text-sm leading-5 text-white font-serif">{academyData[academy].tagline}</p>
                     </div>
 
                     <div className="flex max-w-[55%] shrink-0 flex-col items-end gap-2 text-right">
