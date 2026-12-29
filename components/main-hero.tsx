@@ -113,7 +113,7 @@ export function MainHero() {
                       academy === "USNA"
                         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
                         : academy === "USMA"
-                          ? "/images/usma-2027-full-gun.svg"
+                          ? "/images/usma-2027-hero.jpg"
                           : academy === "USAFA"
                             ? "/images/usafa-2027-full-gun.svg"
                             : PLACEHOLDER_PISTOL_SRC
@@ -122,7 +122,7 @@ export function MainHero() {
                       academy === "USNA"
                         ? "Commemorative USNA Class Pistol displayed in an open case with a Naval Academy plaque"
                         : academy === "USMA"
-                          ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+                          ? "USMA Class of 2027 commemorative GLOCK in its open presentation case with the Earned Not Given plaque, resting on an Army tank"
                           : academy === "USAFA"
                             ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
                             : `Preview photo of a custom GLOCK pistol \u2014 ${academyData[academy].name} artwork not yet released`
