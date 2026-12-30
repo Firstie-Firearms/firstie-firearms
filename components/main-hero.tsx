@@ -114,8 +114,8 @@ export function MainHero() {
                         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
                         : academy === "USMA"
                           ? "/images/usma-2027-hero.jpg"
-                          : academy === "USAFA"
-                            ? "/images/usafa-2027-full-gun.svg"
+                      : academy === "USAFA"
+                        ? "/images/usafa-2027-hero.jpg"
                             : PLACEHOLDER_PISTOL_SRC
                     }
                     alt={

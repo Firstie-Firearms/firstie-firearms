@@ -67,7 +67,7 @@ export function getAcademyClasses(academy: Academy): AcademyClassCollectionItem[
         : isUsma2027
           ? "/images/usma-2027-hero.jpg"
           : isUsafa2027
-            ? "/images/usafa-2027-full-gun.svg"
+            ? "/images/usafa-2027-hero.jpg"
             : "/custom-glock-pistol-.jpg"
 
       return {
