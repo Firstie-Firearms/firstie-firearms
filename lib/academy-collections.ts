@@ -65,9 +65,9 @@ export function getAcademyClasses(academy: Academy): AcademyClassCollectionItem[
       const image = isFeaturedPreview
         ? "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Case%20smaller-QrdGdFpMMZSUQEvISqByv322NB5tTM.jpg"
         : isUsma2027
-          ? "/images/usma-2027-full-gun.svg"
+          ? "/images/usma-2027-hero.jpg"
           : isUsafa2027
-            ? "/images/usafa-2027-full-gun.svg"
+            ? "/images/usafa-2027-hero.jpg"
             : "/custom-glock-pistol-.jpg"
 
       return {
@@ -83,7 +83,7 @@ export function getAcademyClasses(academy: Academy): AcademyClassCollectionItem[
         imageAlt: isFeaturedPreview
           ? "Commemorative USNA Class Pistol displayed in an open case with a Naval Academy plaque"
           : isUsma2027
-            ? "USMA Class of 2027 commemorative GLOCK 19X V with engraved slide"
+            ? "USMA Class of 2027 commemorative GLOCK in its open presentation case with the Earned Not Given plaque, resting on an Army tank"
             : isUsafa2027
               ? "USAFA Class of 2027 commemorative GLOCK 19X V with engraved slide"
               : `${shortName} ${label} commemorative GLOCK 19X V`,
