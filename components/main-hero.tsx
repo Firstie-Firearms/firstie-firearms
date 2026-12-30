@@ -102,7 +102,7 @@ export function MainHero() {
                   className="relative overflow-hidden border-2 hover:border-secondary transition-all duration-300 cursor-pointer group h-[350px] md:h-[500px]"
                   style={{ borderColor: academyData[academy].borderColor }}
                 >
-                  {academy !== "USNA" && (
+                  {academy !== "USNA" && academy !== "USAFA" && (
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background/90 z-10" />
                   )}
 
